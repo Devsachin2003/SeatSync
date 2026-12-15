@@ -16,6 +16,7 @@ services:
   api:
     build: .
     environment:
+      SEATSYNC_MODE: ${SEATSYNC_MODE:-local}
       DATABASE_URL: postgresql+psycopg://seatsync:local-demo-only@db/seatsync
     depends_on:
       db:

@@ -1,8 +1,10 @@
 # SeatSync
 
-SeatSync helps support staff see why an account entitled to Advanced Reports still lacks access by comparing simulated billing and provisioning evidence.
+SeatSync compares simulated billing and provisioning evidence so support can spot missing Advanced Reports access and approve a narrowly scoped sandbox repair.
 
-![SeatSync showing the paid but missing case with billing and provisioning revisions](docs/workbench.png)
+![SeatSync showing the paid but missing case with billing and provisioning revisions](docs/before.png)
+
+[90-second demo](docs/demo.md) · [Stale approval](docs/stale.png) · [After repair](docs/after.png)
 
 ## Run the local demo
 
@@ -44,6 +46,8 @@ flowchart LR
     Rules -->|one SQLAlchemy transaction| DB[(PostgreSQL)]
     DB -->|current observations| API
     UI[React workbench] -->|GET /api/cases| API
+    UI -->|Reviewer approval and expected revisions| API
+    DB -->|Repair history| API
 ```
 
 The [fixtures](fixtures/demo.json) store a flag, independent source revision and age in minutes for each simulated feed. Missing entries produce no event. The [seed client](backend/seed.py) turns these into separate HTTP requests to `POST /api/demo/events`. Use the OpenAPI docs for the discriminated billing and provisioning schemas.
@@ -78,8 +82,38 @@ npm --prefix frontend test
 npm --prefix frontend run build
 ```
 
-The M1 run passed 8 API/database tests and 3 UI tests. Eight concurrent deliveries of two distinct events produced two applications, six duplicates and one case. Chromium verified all five cases and the empty queue. These are integration checks. No agent benchmark has run.
+The M2 run passed 25 API/database tests and 6 UI tests. Eight concurrent deliveries of two distinct source events produced two applications, six duplicates and one case. Eight simultaneous identical approvals produced one repair with zero duplicate side effects. Competing approvals with different keys yielded one 200 and one 409. A forced audit insert failure rolled back the provisioning event, snapshot and case together. See [integration tests](backend/tests/test_repairs.py) and the [recorded browser flow](docs/demo.md#recorded-local-run). No agent benchmark has run.
 
-## Scope
+## Approve a repair
 
-M1 is local and synthetic. Ingestion is unauthenticated. Keep it on loopback. There is no repair endpoint, public deployment, MCP server or provider. M2 will add reviewer approval, locked revision checks and an audit trail for sandbox-only repair. Real external writes would require a separate reliability design. M3 will evaluate explanation quality against a deterministic baseline. M4 covers release automation and read-only hosting.
+Compose defaults to local mode on loopback. Retrieve the single local reviewer's random token from a private terminal. It rotates each time the API process starts. Anyone with access to this container can retrieve it.
+
+```sh
+docker compose exec -T api cat /tmp/seatsync-reviewer
+```
+
+Open **Review repair** on a fresh paid-but-missing case. Inspect the account ID and source revisions, enter the token and check the consent box. Only **Approve & enable** submits the request. The form pauses polling, holds the token in memory and reuses the same key if a response is lost. Refreshing or closing the form discards the credentials and approval. If the server returns 409, refresh and review the new observations.
+
+`POST /api/cases/{id}/repairs` expects an `Authorization: Bearer <local token>` header, a unique `Idempotency-Key` and a body like the following. Use the actual displayed revisions.
+
+```json
+{"approved": true, "billing_revision": 42, "provisioning_revision": 17}
+```
+
+- [The transaction](backend/db.py) serializes requests sharing a key using a PostgreSQL advisory transaction lock. It compares the full key, case and request before replaying the original outcome. A changed request or case using that key gets 409.
+- New approvals lock the same case row as ingestion. The server samples the clock after locking, reads both current snapshots and recomputes eligibility. Only two fresh, unchanged observations proving paid-but-missing can advance provisioning by one revision. The account and feature come from the case.
+- Successful provisioning events, snapshot updates, case decisions and [append-only audit records](migrations/versions/0002_repair_audit.py) commit together. Rejected stale or ineligible approvals persist a rejection without changing access. Duplicate retries produce no additional record. Authentication failures, malformed requests and key conflicts do not create approval records.
+- Repair history includes expected and observed revisions, evidence IDs, reviewer, UTC time, decision and any resulting provisioning event ID. The database trigger rejects update, delete and truncate on the audit table. The local database owner still controls the schema.
+
+## Read-only mode and boundaries
+
+After seeding locally, start the same stack in public demo mode on loopback. Both write routes return 403, including requests with validly formatted credentials. The workbench displays **Public read-only demo**. Switch back with the second command.
+
+```sh
+SEATSYNC_MODE=public docker compose up -d --wait api
+SEATSYNC_MODE=local docker compose up -d --wait api
+```
+
+Outside Compose the API enables writes only when `SEATSYNC_MODE=local`. Local simulated event ingestion remains unauthenticated and can replace fixture states with newer observations. Keep it on loopback. The reviewer token is a single-user sandbox mechanism. There are no external writes. Real provisioning would require a separate reliability design for remote idempotency, retries and outcome verification because a remote API cannot share this PostgreSQL transaction.
+
+M3 will compare deterministic and agent explanations on held-out synthetic cases. M4 covers release automation and hosted read-only deployment. Nothing has been published.

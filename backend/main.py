@@ -1,17 +1,21 @@
+import hmac
 import json
 import logging
 import os
+import secrets
+import tempfile
 from collections.abc import Callable
 from datetime import UTC, datetime
 from time import perf_counter
 from uuid import uuid4
 
 import sqlalchemy as sa
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import Depends, FastAPI, Header, HTTPException, Request
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from fastapi.staticfiles import StaticFiles
 
 from backend import db
-from backend.domain import Case, Event, Receipt
+from backend.domain import Approval, Case, Event, Receipt, RepairOutcome
 
 logger = logging.getLogger("seatsync.requests")
 logger.setLevel(logging.INFO)
@@ -23,8 +27,23 @@ def utcnow() -> datetime:
     return datetime.now(UTC)
 
 
-def create_app(engine: sa.Engine, clock: Callable[[], datetime] = utcnow) -> FastAPI:
-    api = FastAPI(title="SeatSync", version="0.1.0")
+def create_app(engine: sa.Engine, clock: Callable[[], datetime] = utcnow, *,
+               reviewer_token: str | None = None) -> FastAPI:
+    api = FastAPI(title="SeatSync", version="0.2.0")
+
+    def local_only():
+        if not reviewer_token:
+            raise HTTPException(403, "Public demo is read-only")
+
+    def require_reviewer(credentials: HTTPAuthorizationCredentials | None = Depends(
+        HTTPBearer(auto_error=False)
+    )):
+        local_only()
+        if not credentials or not hmac.compare_digest(
+            credentials.credentials.encode(), reviewer_token.encode()
+        ):
+            raise HTTPException(401, "Enter the current local reviewer token",
+                                headers={"WWW-Authenticate": "Bearer"})
 
     @api.middleware("http")
     async def request_log(request: Request, call_next):
@@ -35,6 +54,7 @@ def create_app(engine: sa.Engine, clock: Callable[[], datetime] = utcnow) -> Fas
             response = await call_next(request)
             status = response.status_code
             response.headers["X-Request-ID"] = request.state.request_id
+            response.headers["X-SeatSync-Mode"] = "local" if reviewer_token else "public"
             return response
         finally:
             logger.info(json.dumps({
@@ -53,11 +73,12 @@ def create_app(engine: sa.Engine, clock: Callable[[], datetime] = utcnow) -> Fas
         try:
             with engine.connect() as conn:
                 conn.execute(sa.select(db.cases.join(db.events).join(db.snapshots)).limit(0))
+                conn.execute(sa.select(db.audit).limit(0))
         except sa.exc.SQLAlchemyError:
             raise HTTPException(503, "Database or schema unavailable")
         return {"status": "ready"}
 
-    @api.post("/api/demo/events")
+    @api.post("/api/demo/events", dependencies=[Depends(local_only)])
     def ingest(event: Event, request: Request) -> Receipt:
         now = clock()
         if event.observed_at > now:
@@ -70,6 +91,23 @@ def create_app(engine: sa.Engine, clock: Callable[[], datetime] = utcnow) -> Fas
             raise HTTPException(409, "Event ID or revision conflicts with stored evidence")
         request.state.result = receipt.result
         return receipt
+
+    @api.post("/api/cases/{case_id}/repairs", dependencies=[Depends(require_reviewer)])
+    def repair(case_id: int, approval: Approval, request: Request,
+               idempotency_key: str = Header(pattern=r"^[a-zA-Z0-9_-]{1,100}$")) -> RepairOutcome:
+        try:
+            with engine.begin() as conn:
+                outcome = db.repair(conn, case_id, approval, idempotency_key, clock)
+        except db.KeyConflict:
+            request.state.result = "key_conflict"
+            raise HTTPException(409, "Key already used for another approval. Refresh the case.")
+        if outcome is None:
+            raise HTTPException(404, "Case not found")
+        # Commit a rejection before responding so an identical retry gets the same 409.
+        request.state.result = outcome.reason
+        if outcome.result == "rejected":
+            raise HTTPException(409, "Approval is stale or ineligible. Refresh the case and review both sources.")
+        return outcome
 
     @api.get("/api/cases")
     def queue() -> list[Case]:
@@ -88,4 +126,16 @@ def create_app(engine: sa.Engine, clock: Callable[[], datetime] = utcnow) -> Fas
     return api
 
 
-app = create_app(sa.create_engine(os.environ["DATABASE_URL"], pool_pre_ping=True))
+def startup_token() -> str | None:
+    # Single-process local demo. Unknown or missing modes cannot enable writes.
+    if os.getenv("SEATSYNC_MODE") != "local":
+        return None
+    token = secrets.token_urlsafe(32)
+    with tempfile.NamedTemporaryFile(mode="w", dir="/tmp", delete=False) as file:
+        file.write(token + "\n")
+    os.replace(file.name, "/tmp/seatsync-reviewer")
+    return token
+
+
+app = create_app(sa.create_engine(os.environ["DATABASE_URL"], pool_pre_ping=True),
+                 reviewer_token=startup_token())

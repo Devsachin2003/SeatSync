@@ -1,3 +1,4 @@
+import { ApprovalForm, Timeline, type ReviewRecord } from "./Review"
 import { useEffect, useState } from "react"
 import {
   ArrowRight, Box, ChartNoAxesCombined, Check, ChevronRight, CircleAlert,
@@ -19,6 +20,7 @@ export type Case = {
   account_id: string
   feature_key: "advanced_reports"
   status: keyof typeof statuses
+  history: ReviewRecord[]
   reasons: string[]
   evaluated_at: string
   freshness_seconds: number
@@ -62,12 +64,15 @@ function Evidence({ item, source }: { item: Case; source: Source }) {
   </section>
 }
 
-function Detail({ item }: { item: Case }) {
+function Detail({item, local, reviewing, review, reload}: {
+  item: Case; local: boolean; reviewing: boolean; review: (value: boolean) => void; reload: () => void
+}) {
   let explanation: string, next: string
   switch (item.status) {
     case "paid_but_missing":
       explanation = "Billing includes Advanced Reports, but provisioning has it disabled."
-      next = "Confirm the account and both revisions with a sandbox reviewer."
+      next = local ? "Check the account and both revisions before enabling access."
+        : "Only a local sandbox reviewer can enable access."
       break
     case "matched":
       explanation = item.billing?.entitled
@@ -99,11 +104,18 @@ function Detail({ item }: { item: Case }) {
       <Evidence source="billing" item={item}/>
       <Evidence source="provisioning" item={item}/>
     </div>
-    <div className="next"><ArrowRight size={18}/><div><h3>Next step</h3>{next}</div></div>
+    {reviewing ? <ApprovalForm item={item} close={() => review(false)} refresh={reload}/>
+      : <div className="next"><ArrowRight size={18}/><div><h3>Next step</h3>{next}</div>
+          {local && item.status === "paid_but_missing" &&
+            <button className="primary" onClick={() => review(true)}>Review repair</button>}
+        </div>}
+    <Timeline history={item.history}/>
   </article>
 }
 
 export function App() {
+  const [local, setLocal] = useState(false)
+  const [reviewing, review] = useState(false)
   const [rows, setRows] = useState<Case[] | null>(null)
   const [selected, select] = useState<number>()
   const [search, setSearch] = useState("")
@@ -111,14 +123,32 @@ export function App() {
   const [loading, setLoading] = useState(false)
   const [refreshId, refresh] = useState(0)
 
+  function reloadCase(id: number) {
+    // A "paid but missing" filter would otherwise hide the outcome after repair.
+    select(id)
+    setSearch("")
+    setRows(null)
+    reload()
+  }
+
+  function reload() {
+    review(false)
+    refresh(value => value + 1)
+  }
+
   useEffect(() => {
+    // Freeze the displayed pair throughout approval. Only the server judges freshness.
+    if (reviewing) return
     const controller = new AbortController()
     async function fetchCases() {
       setLoading(true)
       try {
         const response = await fetch("/api/cases", { signal: controller.signal })
         if (!response.ok) throw Error()
-        setRows(await response.json())
+        const data = await response.json()
+        if (controller.signal.aborted) return
+        setLocal(response.headers.get("X-SeatSync-Mode") === "local")
+        setRows(data)
         setError(false)
       } catch {
         if (!controller.signal.aborted) setError(true)
@@ -129,7 +159,7 @@ export function App() {
     fetchCases()
     const timer = setInterval(fetchCases, 30000)
     return () => { controller.abort(); clearInterval(timer) }
-  }, [refreshId])
+  }, [refreshId, reviewing])
 
   const filtered = rows?.filter(item =>
     [item.account_id, name(item.account_id), number(item.id), statuses[item.status].title]
@@ -138,13 +168,13 @@ export function App() {
   return <>
     <nav><div className="wrap line">
       <div className="brand"><Layers/> SeatSync</div>
-      <div className="modes"><span><FlaskConical/> Synthetic data</span><span><Monitor/> Local sandbox</span></div>
+      <div className="modes"><span><FlaskConical/> Synthetic data</span>{rows && <span><Monitor/> {local ? "Local sandbox" : "Public read-only demo"}</span>}</div>
     </div></nav>
     <main className="wrap">
       <div className="line heading">
         <h1>Entitlement cases</h1>
         <div className="actions">{active && !error && <span>Checked {time(active.evaluated_at)}</span>}
-          <button disabled={loading} onClick={() => refresh(refreshId + 1)}><RefreshCw size={15}/> Refresh</button>
+          <button disabled={loading} onClick={reload}><RefreshCw size={15}/> Refresh</button>
         </div>
       </div>
       {error ? <p role="alert">Couldn’t load cases. Refresh to try again.</p>
@@ -154,14 +184,14 @@ export function App() {
           <aside className="panel">
             <div className="queue-title"><h3>Case queue</h3><span>{filtered?.length}</span></div>
             <label><Search size={16}/><input type="search" placeholder="Search account or status"
-              aria-label="Search cases" value={search} onChange={e => setSearch(e.target.value)}/></label>
+              aria-label="Search cases" value={search} onChange={e => { review(false); setSearch(e.target.value) }}/></label>
             {filtered?.map(item => <button key={item.id} className="row"
-              aria-pressed={item.id === active?.id} onClick={() => select(item.id)}>
+              aria-pressed={item.id === active?.id} onClick={() => { review(false); select(item.id) }}>
               <div><strong>{name(item.account_id)}</strong><code>{number(item.id)}</code></div>
               <Status status={item.status}/><ChevronRight size={17}/>
             </button>)}
           </aside>
-          {active ? <Detail item={active}/> : <p role="status">No cases match your search.</p>}
+          {active ? <Detail key={active.id} item={active} local={local} reviewing={reviewing} review={review} reload={() => reloadCase(active.id)}/> : <p role="status">No cases match your search.</p>}
         </div>}
     </main>
   </>

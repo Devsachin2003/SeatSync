@@ -96,3 +96,32 @@ dd { text-align: right }
   .detail { padding: 16px }
   .source { padding: 12px }
 }
+.primary, .controls button { padding: 10px 14px; font-weight: 600; border-radius: 8px; font-size: 13px }
+.primary { background: var(--teal); color: white; border-color: var(--teal); flex-shrink: 0 }
+.primary:hover { background: #065d56 }
+.primary:disabled { cursor: not-allowed; opacity: .55 }
+.next .primary { margin-left: auto }
+.approval { border: 1px solid #badeda; background: #f0faf8; border-radius: 10px; margin-top: 20px; padding: 18px }
+.approval h3, .timeline h3, .controls, .entry { display: flex; align-items: center; gap: 8px }
+.approval p, .timeline p { font-size: 13px; color: var(--muted); line-height: 1.5; margin-top: 5px }
+.approval label { padding: 0; border: 0; margin: 14px 0 6px; color: #183342; font-size: 13px }
+.approval .token { align-items: start; flex-direction: column; font-weight: 600 }
+.token input { background: white; border: 1px solid #bcccd2; border-radius: 6px; padding: 8px; max-width: 410px }
+.token input:focus { border-color: var(--teal); box-shadow: 0 0 0 2px #08766f22 }
+.consent { overflow-wrap: anywhere; cursor: pointer; line-height: 1.45 }
+.consent input { width: 16px; height: 16px; accent-color: var(--teal); margin: 0; flex-shrink: 0 }
+.consent input:focus-visible { outline: 2px solid var(--teal) !important; outline-offset: 2px }
+summary { cursor: pointer; color: var(--teal); font-size: 12px; margin-bottom: 6px }
+.controls { margin-top: 16px }
+.approval [role=alert] { padding: 8px 0 0; text-align: left; color: #9b370e; font-weight: 600 }
+.timeline { border-top: 1px solid var(--border); margin-top: 20px; padding-top: 18px }
+.timeline h3 { font-size: 14px }
+.timeline > p { margin: 7px 0 0 25px }
+.entry { margin-top: 15px; align-items: start; font-size: 13px }
+.entry p { margin-top: 2px }
+.entry code { display: block; margin-top: 4px }
+@media(max-width: 740px) {
+  .next { display: grid; grid-template-columns: auto 1fr }
+  .next .primary { grid-column: 2; margin-left: 0 }
+  .modes { flex-wrap: wrap; justify-content: end; gap: 4px }
+}

@@ -1,10 +1,14 @@
+from collections.abc import Callable
 from datetime import datetime
+from uuid import uuid4
 
 import sqlalchemy as sa
-from sqlalchemy.dialects.postgresql import JSONB, insert
+from sqlalchemy.dialects.postgresql import JSONB, aggregate_order_by, insert
 from sqlalchemy.engine import Connection
 
-from backend.domain import Billing, Case, Event, Provisioning, Receipt, decide
+from backend.domain import (
+    Approval, Billing, Case, Event, Provisioning, Receipt, RepairOutcome, decide,
+)
 
 metadata = sa.MetaData()
 cases = sa.Table(
@@ -36,14 +40,34 @@ snapshots = sa.Table(
 )
 
 
+audit = sa.Table(
+    "repair_audit", metadata,
+    sa.Column("id", sa.BigInteger, primary_key=True),
+    sa.Column("idempotency_key", sa.Text, unique=True, nullable=False),
+    sa.Column("case_id", sa.Integer, sa.ForeignKey("cases.id"), nullable=False),
+    sa.Column("approval", JSONB, nullable=False),
+    sa.Column("outcome", JSONB, nullable=False),
+    sa.Index("ix_repair_case", "case_id", "id"),
+)
+
+
+class KeyConflict(Exception):
+    pass
+
+
 class EventConflict(Exception):
     pass
 
 
 def read_cases(conn: Connection, now: datetime, case_id: int | None = None) -> list[Case]:
     # One statement gives queue and detail the same consistent view of both sources.
+    # A short, newest-first timeline is enough for this synthetic queue.
+    timeline = (
+        sa.select(sa.func.jsonb_agg(aggregate_order_by(audit.c.outcome, audit.c.id.desc())))
+        .where(audit.c.case_id == cases.c.id).correlate(cases).scalar_subquery()
+    )
     query = (
-        sa.select(cases.c.id, cases.c.account_id, cases.c.feature_key,
+        sa.select(cases.c.id, cases.c.account_id, cases.c.feature_key, timeline.label("history"),
                   snapshots.c.source, events.c.payload)
         .select_from(cases.outerjoin(snapshots, cases.c.id == snapshots.c.case_id)
                      .outerjoin(events, sa.and_(
@@ -57,7 +81,8 @@ def read_cases(conn: Connection, now: datetime, case_id: int | None = None) -> l
     grouped = {}
     for row in conn.execute(query):
         item = grouped.setdefault(row.id, dict(id=row.id, account_id=row.account_id,
-                                  feature_key=row.feature_key, billing=None, provisioning=None))
+                                  feature_key=row.feature_key, billing=None, provisioning=None,
+                                  history=row.history or []))
         if row.source:
             model = Billing if row.source == "billing" else Provisioning
             item[row.source] = model.model_validate(row.payload)
@@ -105,3 +130,55 @@ def ingest(conn: Connection, event: Event, now: datetime) -> Receipt:
         conn.execute(cases.update().filter_by(id=case_id).values(last_decision=decision))
     conn.execute(events.update().filter_by(**identity).values(outcome=dict(result=result, **decision)))
     return Receipt(case_id=case_id, result=result)
+
+
+def repair(conn: Connection, case_id: int, approval: Approval, key: str,
+           clock: Callable[[], datetime]) -> RepairOutcome | None:
+    """One transaction. All ingestion and repair writers lock the same case row."""
+    # Serialize even cross-case reuse. Hash collisions only cause a wait; compare full keys.
+    conn.execute(sa.select(sa.func.pg_advisory_xact_lock(sa.func.hashtextextended(key, 0))))
+    prior = conn.execute(sa.select(audit).filter_by(idempotency_key=key)).first()
+    if prior:
+        if prior.case_id != case_id or prior.approval != approval.model_dump():
+            raise KeyConflict
+        return RepairOutcome.model_validate(prior.outcome)
+
+    locked = conn.scalar(sa.select(cases.c.id).filter_by(id=case_id).with_for_update())
+    if locked is None:
+        return None
+
+    # Waits can take an approval past the cutoff. Sample time only after locking.
+    now = clock()
+    case = read_cases(conn, now, case_id)[0]
+    observed = {s.source: s.revision for s in (case.billing, case.provisioning) if s}
+    expected = {"billing": approval.billing_revision, "provisioning": approval.provisioning_revision}
+    event = None
+    if observed != expected:
+        reason = "revision_changed"
+    elif case.status != "paid_but_missing":
+        reason = "ineligible"
+    elif approval.provisioning_revision == 2**53 - 1:
+        reason = "revision_limit"
+    else:
+        reason = "approved"
+        event = Provisioning(
+            source="provisioning", event_id="repair-" + uuid4().hex,
+            account_id=case.account_id, feature_key=case.feature_key, enabled=True,
+            revision=approval.provisioning_revision + 1, observed_at=now,
+        )
+        # Use the same event ledger, snapshot pointer and reconciliation rules as ingestion.
+        receipt = ingest(conn, event, now)
+        if receipt.result != "applied" or receipt.case_id != case_id:
+            raise RuntimeError("Repair event was not applied")
+
+    outcome = RepairOutcome(
+        case_id=case_id, reviewer="local-reviewer", reviewed_at=now, expected=approval,
+        result="enabled" if event else "rejected", reason=reason,
+        observed=observed, evidence=case.evidence,
+        new_revision=event.revision if event else None, event_id=event.event_id if event else None,
+    )
+    conn.execute(audit.insert().values(
+        case_id=case_id, idempotency_key=key, approval=approval.model_dump(),
+        outcome=outcome.model_dump(mode="json"),
+    ))
+    return outcome

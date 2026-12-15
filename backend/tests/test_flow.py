@@ -1,14 +1,8 @@
-import os
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime, timedelta
-from uuid import uuid4
 
-import pytest
 import sqlalchemy as sa
-from alembic import command
-from alembic.config import Config
 from fastapi.testclient import TestClient
-from sqlalchemy.engine import make_url
 
 from backend import db
 from backend.domain import WINDOW
@@ -18,32 +12,6 @@ from backend.seed import batch
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 BILL, PROV, *_ = batch([], NOW)
 POST = "/api/demo/events"
-
-
-@pytest.fixture
-def store(monkeypatch):
-    schema = "test_" + uuid4().hex
-    url = make_url(os.environ["DATABASE_URL"])
-    admin = sa.create_engine(url)
-    with admin.begin() as conn:
-        conn.execute(sa.schema.CreateSchema(schema))
-    scoped = url.update_query_dict({"options": f"-csearch_path={schema}"})
-    monkeypatch.setenv("DATABASE_URL", scoped.render_as_string(hide_password=False))
-    engine = sa.create_engine(scoped)
-    try:
-        command.upgrade(Config("alembic.ini"), "head")
-        yield engine
-    finally:
-        engine.dispose()
-        with admin.begin() as conn:
-            conn.execute(sa.schema.DropSchema(schema, cascade=True))
-        admin.dispose()
-
-
-@pytest.fixture
-def client(store):
-    with TestClient(create_app(store, lambda: NOW)) as test:
-        yield test
 
 
 def test_flow(client, store):
@@ -88,7 +56,7 @@ def test_demo(client):
 
 def test_cutoff_expires_without_new_events(store):
     now = NOW
-    with TestClient(create_app(store, lambda: now)) as client:
+    with TestClient(create_app(store, lambda: now, reviewer_token="test-only")) as client:
         for e in (BILL, PROV):
             client.post(POST, json={**e, "observed_at": NOW.isoformat()})
         now += WINDOW
