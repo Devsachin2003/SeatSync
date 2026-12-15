@@ -1,0 +1,7 @@
+[
+  {"account_id":"northstar-labs", "billing":[true, 42, 2], "provisioning":[false, 17, 4]},
+  {"account_id":"cedar-studio", "billing":[true, 18, 3]},
+  {"account_id":"orbit-works", "billing":[true, 6, 1], "provisioning":[true, 31, 2]},
+  {"account_id":"fieldstone", "billing":[false, 23, 2], "provisioning":[true, 8, 5]},
+  {"account_id":"lumen-health", "billing":[true, 12, 24], "provisioning":[false, 10, 2]}
+]

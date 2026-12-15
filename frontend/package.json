@@ -1,0 +1,23 @@
+{
+  "name": "seatsync-workbench",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run --environment jsdom"
+  },
+  "dependencies": {
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "lucide-react": "0.562.0"
+  },
+  "devDependencies": {
+    "@testing-library/react": "16.3.1",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "jsdom": "26.1.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.2",
+    "vitest": "4.0.18"
+  }
+}
