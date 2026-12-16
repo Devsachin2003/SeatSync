@@ -1,0 +1,46 @@
+name: seatsync-release
+services:
+  db:
+    image: postgres:16-alpine@sha256:38fc304aa5b136f221507ef048367b45c83eb46f171b72bb944de128966a79d6
+    environment:
+      POSTGRES_DB: seatsync
+      POSTGRES_USER: seatsync
+      POSTGRES_PASSWORD: local-init-only
+    volumes:
+      - snapshot:/var/lib/postgresql/data
+      - ./deploy/reader.sql:/docker-entrypoint-initdb.d/reader.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U seatsync -d seatsync"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  init:
+    image: ${RELEASE_IMAGE:-seatsync-release:local}
+    platform: linux/amd64
+    pull_policy: never
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://seatsync:local-init-only@db/seatsync
+    command: ["init"]
+  web:
+    image: ${RELEASE_IMAGE:-seatsync-release:local}
+    platform: linux/amd64
+    pull_policy: never
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    read_only: true
+    environment:
+      PORT: 10000
+      DATABASE_URL: postgresql://seatsync_reader:local-reader-only@db/seatsync
+    ports:
+      - "127.0.0.1:${RELEASE_PORT:-18040}:10000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:10000/readyz',timeout=3)"]
+      interval: 4s
+      timeout: 5s
+      retries: 25
+volumes:
+  snapshot:

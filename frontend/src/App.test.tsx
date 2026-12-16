@@ -149,3 +149,13 @@ test("rejects explanations for superseded evidence and keeps public mode determi
   expect(screen.queryByText("Local model")).toBeNull()
   expect(screen.queryByText("Wrong case")).toBeNull()
 })
+
+test("labels the fixed public clock without presenting it as a live check", async () => {
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json([item], {headers: {
+    "X-SeatSync-Mode": "public", "X-SeatSync-Snapshot": "2026-01-01T12:00:00+00:00",
+  }})))
+  render(<App/>)
+  expect(await screen.findByText(/Fixed demo snapshot.*2026-01-01 at 12:00:00 UTC/)).toBeTruthy()
+  expect(screen.queryByText(/Checked /)).toBeNull()
+  expect(screen.queryByText("Review repair")).toBeNull()
+})

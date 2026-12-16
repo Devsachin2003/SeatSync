@@ -1,7 +1,7 @@
 name: seatsync
 services:
   db:
-    image: postgres:16-alpine
+    image: postgres:16-alpine@sha256:38fc304aa5b136f221507ef048367b45c83eb46f171b72bb944de128966a79d6
     environment:
       POSTGRES_USER: seatsync
       POSTGRES_DB: seatsync
@@ -14,7 +14,9 @@ services:
       timeout: 3s
       retries: 30
   api:
-    build: .
+    build:
+      context: .
+      target: app
     environment:
       SEATSYNC_PROVIDER: ${SEATSYNC_PROVIDER:-fake}
       SEATSYNC_TRACE: ${SEATSYNC_TRACE:-0}

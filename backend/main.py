@@ -33,8 +33,9 @@ def utcnow() -> datetime:
 
 
 def create_app(engine: sa.Engine, clock: Callable[[], datetime] = utcnow, *,
-               reviewer_token: str | None = None, provider: Provider | None = None) -> FastAPI:
-    api = FastAPI(title="SeatSync", version="0.3.0")
+               reviewer_token: str | None = None, provider: Provider | None = None,
+               snapshot_at: datetime | None = None) -> FastAPI:
+    api = FastAPI(title="SeatSync", version="0.4.0")
 
     def local_only():
         if not reviewer_token:
@@ -58,6 +59,8 @@ def create_app(engine: sa.Engine, clock: Callable[[], datetime] = utcnow, *,
         try:
             response = await call_next(request)
             status = response.status_code
+            if snapshot_at is not None:
+                response.headers["X-SeatSync-Snapshot"] = snapshot_at.isoformat()
             response.headers["X-Request-ID"] = request.state.request_id
             response.headers["X-SeatSync-Provider"] = provider.name if reviewer_token and provider else "baseline"
             response.headers["X-SeatSync-Mode"] = "local" if reviewer_token else "public"

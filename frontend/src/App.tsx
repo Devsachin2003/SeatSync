@@ -117,6 +117,7 @@ function Detail({item, local, provider, reviewing, review, reload}: {
 }
 
 export function App() {
+  const [snapshot, setSnapshot] = useState<string | null>(null)
   const [provider, setProvider] = useState("baseline")
   const [local, setLocal] = useState(false)
   const [reviewing, review] = useState(false)
@@ -153,6 +154,7 @@ export function App() {
         if (controller.signal.aborted) return
         const sandbox = response.headers.get("X-SeatSync-Mode") === "local"
         setProvider(sandbox ? response.headers.get("X-SeatSync-Provider") ?? "baseline" : "baseline")
+        setSnapshot(response.headers.get("X-SeatSync-Snapshot"))
         setLocal(sandbox)
         setRows(data)
         setError(false)
@@ -179,10 +181,11 @@ export function App() {
     <main className="wrap">
       <div className="line heading">
         <h1>Entitlement cases</h1>
-        <div className="actions">{active && !error && <span>Checked {time(active.evaluated_at)}</span>}
+        <div className="actions">{active && !error && !snapshot && <span>Checked {time(active.evaluated_at)}</span>}
           <button disabled={loading} onClick={reload}><RefreshCw size={15}/> Refresh</button>
         </div>
       </div>
+      {snapshot && <p className="snapshot">Fixed demo snapshot · Source ages are relative to {snapshot.slice(0, 10)} at {time(snapshot)}.</p>}
       {error ? <p role="alert">Couldn’t load cases. Refresh to try again.</p>
         : !rows ? <p role="status">Loading cases…</p>
         : !rows.length ? <p role="status">No cases yet. Ingest demo events to populate the queue.</p>

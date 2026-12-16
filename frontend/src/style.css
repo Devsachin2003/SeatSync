@@ -136,3 +136,4 @@ summary { cursor: pointer; color: var(--teal); font-size: 12px; margin-bottom: 6
 .citations a { text-underline-offset: 3px }
 .source:target { outline: 2px solid var(--teal); outline-offset: 2px }
 .explanation [role=alert] { text-align: left; padding: 10px 0 0; color: #9b370e }
+.snapshot { color: #43596f; font-size: 13px; margin: -6px 0 18px; line-height: 1.55 }

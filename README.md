@@ -4,7 +4,7 @@ SeatSync compares simulated billing and provisioning evidence so support can spo
 
 ![SeatSync showing the paid but missing case with billing and provisioning revisions](docs/explanation.png)
 
-[90-second demo](docs/demo.md) · [Stale approval](docs/stale.png) · [After repair](docs/after.png)
+[90-second demo](docs/demo.md) · [Read-only screenshot](docs/public.png) · [Deployment](docs/deployment.md) · [Rollback](docs/rollback.md) · [Second feed handoff](docs/integration.md)
 
 ## Explanation results
 
@@ -117,7 +117,7 @@ npm --prefix frontend test
 npm --prefix frontend run build
 ```
 
-The M3 run passed 42 backend tests and 8 UI tests. Eight concurrent deliveries of two distinct source events produced two applications, six duplicates and one case. Eight simultaneous identical approvals produced one repair with zero duplicate side effects. Competing approvals with different keys yielded one 200 and one 409. A forced audit insert failure rolled back the provisioning event, snapshot and case together. See [integration tests](backend/tests/test_repairs.py) and the [recorded browser flow](docs/demo.md#recorded-local-run).
+The M4 run passed 44 backend tests and 9 UI tests. Eight concurrent deliveries of two distinct source events produced two applications, six duplicates and one case. Eight simultaneous identical approvals produced one repair with zero duplicate side effects. Competing approvals with different keys yielded one 200 and one 409. A forced audit insert failure rolled back the provisioning event, snapshot and case together. See [integration tests](backend/tests/test_repairs.py) and the [recorded browser flow](docs/demo.md#recorded-local-run).
 
 ## Approve a repair
 
@@ -140,7 +140,23 @@ Open **Review repair** on a fresh paid-but-missing case. Inspect the account ID 
 - Successful provisioning events, snapshot updates, case decisions and [append-only audit records](migrations/versions/0002_repair_audit.py) commit together. Rejected stale or ineligible approvals persist a rejection without changing access. Duplicate retries produce no additional record. Authentication failures, malformed requests and key conflicts do not create approval records.
 - Repair history includes expected and observed revisions, evidence IDs, reviewer, UTC time, decision and any resulting provisioning event ID. The database trigger rejects update, delete and truncate on the audit table. The local database owner still controls the schema.
 
-## Read-only mode and boundaries
+## Read-only release
+
+Run the release independently of your local sandbox. It uses a dedicated PostgreSQL volume, a restricted database login and a non-root web container. The fixed synthetic snapshot is evaluated at 2026-01-01 12:00 UTC, so the five scenarios remain stable. The UI labels this reference time. The sandbox continues to use the current time.
+
+```sh
+scripts/build-release.sh seatsync-release:local
+docker compose -f compose.release.yaml up -d --wait
+python3 scripts/verify-public.py http://127.0.0.1:18040
+```
+
+Open the [local read-only release](http://127.0.0.1:18040). The release image serves the UI and API together, rejects both mutations with 403 and always uses deterministic explanations. Setup runs the same image with the `init` command before the web process starts. Running it again verifies the existing snapshot. Stop with `docker compose -f compose.release.yaml down`.
+
+[GitHub Actions](.github/workflows/ci.yml) checks pull requests and pushes. Run its jobs locally using `scripts/test-ci.sh` and `scripts/release-ci.sh`. The jobs use isolated Compose projects and remove their test volumes. The release check compares cached and uncached AMD64 builds, verifies database privileges and exercises the HTTP service. Neither job publishes an image or deploys infrastructure.
+
+See the [release runbook](docs/deployment.md) for the hosted service and managed Postgres steps, [rollback and recovery](docs/rollback.md) and [the second mock billing feed handoff](docs/integration.md).
+
+## Sandbox mode switch
 
 After seeding locally, start the same stack in public demo mode on loopback. Both write routes return 403, including requests with validly formatted credentials. The workbench displays **Public read-only demo**. Switch back with the second command.
 
@@ -151,4 +167,4 @@ SEATSYNC_MODE=local docker compose up -d --wait api
 
 Outside Compose the API enables writes only when `SEATSYNC_MODE=local`. Local simulated event ingestion remains unauthenticated and can replace fixture states with newer observations. Keep it on loopback. The reviewer token is a single-user sandbox mechanism. There are no external writes. Real provisioning would require a separate reliability design for remote idempotency, retries and outcome verification because a remote API cannot share this PostgreSQL transaction.
 
-M4 covers release automation and hosted read-only deployment. Nothing has been published.
+Local release verification is complete. No image, remote repository or live service has been published.
