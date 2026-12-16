@@ -8,6 +8,7 @@ cleanup() {
   rm -f "$results"
 }
 trap cleanup EXIT
+python3 scripts/check-docs.py
 python3 -m evals.check
 docker compose -p "$project" run --build --rm -T tests
 docker compose -p "$project" run --rm -T tests python -m evals.run --split heldout --provider fake > "$results"

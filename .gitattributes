@@ -1,0 +1,6 @@
+* text=auto
+*.sh text eol=lf
+*.png binary
+backend/*.lock linguist-generated=true
+frontend/package-lock.json linguist-generated=true
+evals/results/*.json linguist-generated=true

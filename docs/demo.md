@@ -1,6 +1,6 @@
 # 90-second sandbox demo
 
-Start the [local stack](../README.md#run-the-local-demo). Before recording, run these commands in a private terminal. The first resets the fixture flags using new revisions. The second prints the local reviewer token. Keep it off screen.
+Start the [local stack](../README.md#quickstart). Before recording, run these commands in a private terminal. The first resets the fixture flags using new revisions. The second prints the local reviewer token. Keep it off screen.
 
 ```sh
 docker compose exec -T api python -m backend.seed --refresh
