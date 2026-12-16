@@ -1,0 +1,19 @@
+# Neon is provisioned independently. Supply only its direct TLS reader URL.
+services:
+  - type: web
+    name: seatsync
+    runtime: docker
+    plan: free
+    region: ohio
+    branch: main
+    autoDeployTrigger: "off"
+    dockerfilePath: ./Dockerfile
+    # Frequent platform probes must not keep Neon compute awake.
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: SEATSYNC_MODE
+        value: public
+      - key: SEATSYNC_PROVIDER
+        value: baseline

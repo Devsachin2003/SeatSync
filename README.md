@@ -4,7 +4,7 @@
 
 **A customer paid for Advanced Reports. Why is the feature still locked?** SeatSync compares billing with actual access, shows the evidence behind each mismatch, and lets a support reviewer approve a repair in a local sandbox.
 
-[Quickstart](#quickstart) · [90-second walkthrough](docs/demo.md) · [Architecture](#how-it-works) · [Benchmark](#did-the-model-help) · [Free Render setup](docs/deployment.md#free-render-demo)
+[Quickstart](#quickstart) · [90-second walkthrough](docs/demo.md) · [Architecture](#how-it-works) · [Benchmark](#did-the-model-help) · [Render + Neon setup](docs/deployment.md#free-render-and-neon-demo)
 
 ![Northstar Labs has an active billing entitlement at revision 42 and disabled provisioning at revision 17. The workbench shows both observations and the review action.](docs/before.png)
 

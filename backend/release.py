@@ -31,6 +31,20 @@ def verify(conn: sa.Connection):
         raise RuntimeError("Expected the dedicated public snapshot database")
 
 
+def verify_reader(conn: sa.Connection):
+    """Reject accidental use of migration credentials, even in a read-only transaction."""
+    writable = conn.scalar(sa.text("""
+        SELECT EXISTS (
+            SELECT FROM unnest(ARRAY['cases', 'source_events', 'snapshots',
+                                     'repair_audit', 'alembic_version']) AS tables(rel)
+            WHERE has_table_privilege(rel, 'DELETE,TRUNCATE')
+               OR has_any_column_privilege(rel, 'INSERT,UPDATE')
+        )
+    """))
+    if writable:
+        raise RuntimeError("Public service requires a read-only database role")
+
+
 def seed(conn: sa.Connection):
     conn.execute(sa.text("LOCK TABLE cases IN SHARE ROW EXCLUSIVE MODE"))
     if conn.scalar(sa.select(sa.exists().select_from(db.cases))):
@@ -66,6 +80,7 @@ def main():
         "options": "-c default_transaction_read_only=on",
     })
     with engine.connect() as conn:
+        verify_reader(conn)
         verify(conn)
     api = create_app(engine, clock=lambda: SNAPSHOT, snapshot_at=SNAPSHOT)
     uvicorn.run(api, host="0.0.0.0", port=int(os.getenv("PORT", "8000")), access_log=False)

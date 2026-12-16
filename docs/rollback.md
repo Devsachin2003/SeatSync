@@ -29,7 +29,7 @@ Keep the dump outside the project in protected storage. Verify restoration into 
 
    Run the tag command only while the local image is verified. Never overwrite a known-good tag with a failing candidate.
 
-2. For an approved hosted rollback, select the last verified deployment in **Render → Events → Rollback**. Check its commit or registry digest. If it is unavailable, redeploy the known-good [Git commit](https://render.com/docs/deploys#deploying-a-specific-commit) or immutable image reference. Restore the previous internal reader URL, port, health check and public settings. [Render's rollback behavior](https://render.com/docs/rollbacks) can reuse old settings only for that rollback. Verify the persistent settings before the next deploy. A service rollback does not restore PostgreSQL.
+2. For an approved hosted rollback, select the last verified deployment in **Render → Events → Rollback**. Check its commit or registry digest. If it is unavailable, redeploy the known-good [Git commit](https://render.com/docs/deploys#deploying-a-specific-commit) or immutable image reference. Restore the previous TLS reader URL, port, health check and public settings. [Render's rollback behavior](https://render.com/docs/rollbacks) can reuse old settings only for that rollback. Verify the persistent settings before the next deploy. A service rollback does not restore PostgreSQL.
 
 3. Run `python3 scripts/verify-public.py "$DEMO_URL"` and repeat the browser checks from [deployment](deployment.md). Confirm the active commit or digest and correct database. Record outcomes and the recovery time.
 
@@ -45,7 +45,7 @@ psql -X -v ON_ERROR_STOP=1 -c 'SELECT version_num FROM alembic_version'
 psql -X -v ON_ERROR_STOP=1 -c 'SELECT (SELECT count(*) FROM cases) AS cases, (SELECT count(*) FROM source_events) AS events, (SELECT count(*) FROM repair_audit) AS repairs'
 ```
 
-Expect five cases, nine events, zero repairs and the compatible revision. Restore reader grants, update the service's internal connection secret to the reader on the recovery database, redeploy the matching image and verify HTTP and browser behavior. Retain the original database and backup until recovery is accepted. Any resource deletion requires separate authorization.
+Expect five cases, nine events, zero repairs and the compatible revision. Restore reader grants, update the service's connection secret to the reader on the recovery database, redeploy the matching image and verify HTTP and browser behavior. Retain the original database and backup until recovery is accepted. Any resource deletion requires separate authorization.
 
 ## Local rehearsal
 

@@ -4,7 +4,14 @@ import pytest
 import sqlalchemy as sa
 
 from backend import db
-from backend.release import SNAPSHOT, expected_events, seed, verify
+from backend.release import SNAPSHOT, expected_events, seed, verify, verify_reader
+
+
+def test_public_service_rejects_owner_even_in_read_only_transaction(store):
+    with store.begin() as conn:
+        conn.exec_driver_sql("SET TRANSACTION READ ONLY")
+        with pytest.raises(RuntimeError, match="read-only database role"):
+            verify_reader(conn)
 
 
 def test_repeatable_public_seed(store):

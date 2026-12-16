@@ -24,14 +24,13 @@ The release check builds twice, including one uncached build, and compares Docke
 
 The release defaults to `serve` and always uses the public rules path. `init` is a one-off operation with owner credentials. It runs Alembic to head and seeds nine events in a transaction. An identical rerun verifies the data. A partial or unrelated dataset fails verification. Use an empty database dedicated to this snapshot, because migrations run before seed verification. The serving process checks the snapshot on startup and uses read-only database transactions. Its credentials should have only read grants. No reviewer token or model host is required.
 
-## Free Render demo
+## Free Render and Neon demo
 
-Use one **Free** Docker web service and one **Free** Render Postgres database in the same region. The [free tier](https://render.com/docs/free) has two consequences for this demo.
+The [Render Blueprint](../render.yaml) specifies one Free Docker web service in Ohio, manual deploys and a secret prompt for `DATABASE_URL`. It creates no database. Use a dedicated [Neon Free](https://neon.com/pricing) project for PostgreSQL.
 
-- A web service can sleep after 15 minutes without traffic. Open the URL once and wait for startup before checking it.
-- Postgres expires after 30 days. Record the expiration date. Retire the public link when the database expires. The [local demo](../README.md#quickstart) remains available.
-
-**Check the workspace first.** Confirm free database availability, sufficient shared service hours, bandwidth and build minutes. Free compute alone does not prevent usage charges. For a zero-spend deployment, use a workspace without a payment method where Render suspends service or builds at the limits. Stop if checkout requires payment, an upgrade, new permissions without authorization or a paid add-on. Skip disks, previews and background workers.
+- **Before provisioning**, check both plans and the remaining quotas. Use a [Render workspace without a payment method](https://render.com/docs/free) so excess usage suspends services or builds. Stop if either provider requires a payment method, paid upgrade, additional permissions without authorization or a paid add-on.
+- Render can spin down after 15 idle minutes. Neon can also pause idle compute. Give the first page load time to wake both services.
+- Render [checks the service every few seconds](https://render.com/docs/health-checks). Use `/healthz` for those probes to let Neon sleep. Startup verifies the database before listening. Use `/readyz` and the full verification script after each deployment to check actual database access.
 
 ## Release steps
 
@@ -51,7 +50,7 @@ Use one **Free** Docker web service and one **Free** Render Postgres database in
 
    Record the published SHA-256 digest. Confirm it resolves to Linux AMD64. Configure [Render's registry pull credential](https://render.com/docs/deploying-an-image) for private images with only the approved pull scope.
 
-3. After approval, create a dedicated [Render Postgres](https://render.com/docs/postgresql-creating-connecting) database in the selected region, preferably PostgreSQL 16 to match CI. Allow the authorized operator to initialize it via an approved private route or a restricted external connection with TLS. Supply the database owner URL as the secret environment variable `DATABASE_URL` in a private terminal. Both standard PostgreSQL URLs and SQLAlchemy psycopg URLs work. Keep passwords out of command history, logs and Git.
+3. Create a dedicated **Free** Neon project in a nearby region, preferably with PostgreSQL 16 to match CI. Keep scale-to-zero enabled. Use the primary branch's **direct** connection with pooling off, preserving Neon's TLS parameters. Supply the database owner URL as the secret environment variable `DATABASE_URL` in a private terminal. Both standard PostgreSQL URLs and SQLAlchemy psycopg URLs work. Keep passwords out of command history, logs and Git.
 
    ```sh
    : "${DATABASE_URL:?Supply the dedicated migration URL}"
@@ -61,7 +60,7 @@ Use one **Free** Docker web service and one **Free** Render Postgres database in
 
    Expect five cases and nine observations. If initialization fails, inspect logs and migration state before retrying. Do not point the initializer at any sandbox database.
 
-4. In an authorized owner psql session on that database, create a dedicated login once and grant reads. Use a generated password via the interactive prompt. Keep the owner credentials out of the web service. For later releases, grant reads only on any additional required tables.
+4. In an authorized owner psql session on that database, create the reader with SQL. [Neon Console roles](https://neon.com/docs/manage/roles) can inherit administrator privileges. The release refuses to serve if its role can write to SeatSync tables. Use a generated password via the interactive prompt. Keep the owner credentials out of the web service. For later releases, grant reads only on any additional required tables.
 
    ```sql
    CREATE ROLE seatsync_reader LOGIN;
@@ -76,15 +75,15 @@ Use one **Free** Docker web service and one **Free** Render Postgres database in
 
    Expect read true and write false on all five tables. Check login connectivity. If role creation is unavailable, resolve it with the database administrator before continuing. Remove any temporary operator network access as authorized.
 
-5. In [New → Web Service](https://render.com/docs/web-services), select **Free** and the database region. Use the same source strategy as step 2.
+5. Deploy the [Blueprint](../render.yaml) or configure [New → Web Service](https://render.com/docs/web-services) manually with these settings. Confirm a single **Free** web service and zero charges before deploying.
 
    | Setting | Value |
    | --- | --- |
    | Git source | [Devsachin2003/SeatSync](https://github.com/Devsachin2003/SeatSync), branch `main`, repository root, Docker runtime, `./Dockerfile`, auto-deploy off |
    | Alternative image source | Existing Image, `REGISTRY_IMAGE@sha256:…` |
    | Docker command | Leave blank to run the image's default `serve` command |
-   | Health check | `/readyz` |
-   | Secret `DATABASE_URL` | Internal Postgres URL with the **reader** login and URL-encoded password |
+   | Health check | `/healthz` |
+   | Secret `DATABASE_URL` | Direct Neon URL with the **reader** login, URL-encoded password and TLS parameters |
    | Environment | `SEATSYNC_MODE=public` and `SEATSYNC_PROVIDER=baseline` |
 
    Keep the database owner URL, reviewer token and model configuration out of the service. The final Docker stage binds to `0.0.0.0:$PORT`. Check that the deploy matches the tested commit or digest. The [rollback guide](rollback.md) covers both paths.
