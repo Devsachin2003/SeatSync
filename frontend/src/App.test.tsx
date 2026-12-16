@@ -116,3 +116,36 @@ test("network retry reuses one key and renders the persisted audit", async () =>
   expect(key).toBeTruthy()
   expect(request.mock.calls[2][1].headers["Idempotency-Key"]).toBe(key)
 })
+
+test("labels the fake provider, shows verified citations and hides output on case changes", async () => {
+  const response = Response.json([item, {...item, id: 2, account_id: "cedar"}], {
+    headers: {"X-SeatSync-Mode": "local", "X-SeatSync-Provider": "fake"},
+  })
+  const evidence = (["billing", "provisioning"] as const).map(source => ({
+    case_id: item.id, account_id: item.account_id, source, id: source + ":" + item[source]!.event_id,
+    event_id: item[source]!.event_id, revision: item[source]!.revision, stale: false, missing: false,
+  }))
+  const request = vi.fn().mockResolvedValueOnce(response).mockResolvedValueOnce(Response.json({
+    method: "agent", diagnosis: item.status, evidence, summary: "Access missing.", action: "Check both sources.",
+  }))
+  vi.stubGlobal("fetch", request)
+  render(<App/>)
+  fireEvent.click(await screen.findByText("Fake agent"))
+  expect(await screen.findByText("Fake agent · Verified")).toBeTruthy()
+  expect(screen.getByRole("link", {name:"Billing r42"}).getAttribute("href")).toBe("#billing")
+  expect(request.mock.calls[1][0]).toBe("/api/cases/1/explanations?mode=agent")
+  fireEvent.click(screen.getByText("Cedar"))
+  expect(screen.queryByText("Fake agent · Verified")).toBeNull()
+})
+
+test("rejects explanations for superseded evidence and keeps public mode deterministic", async () => {
+  const request = vi.fn().mockResolvedValueOnce(Response.json([item], {
+    headers: {"X-SeatSync-Mode": "public", "X-SeatSync-Provider": "llama"},
+  })).mockResolvedValueOnce(Response.json({diagnosis: "matched", summary:"Wrong case"}))
+  vi.stubGlobal("fetch", request)
+  render(<App/>)
+  fireEvent.click(await screen.findByText("Explain with rules"))
+  expect(await screen.findByText("Evidence changed. Refresh the case.")).toBeTruthy()
+  expect(screen.queryByText("Local model")).toBeNull()
+  expect(screen.queryByText("Wrong case")).toBeNull()
+})

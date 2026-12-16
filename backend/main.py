@@ -1,3 +1,4 @@
+import asyncio
 import hmac
 import json
 import logging
@@ -7,6 +8,7 @@ import tempfile
 from collections.abc import Callable
 from datetime import UTC, datetime
 from time import perf_counter
+from typing import Literal
 from uuid import uuid4
 
 import sqlalchemy as sa
@@ -15,6 +17,9 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from fastapi.staticfiles import StaticFiles
 
 from backend import db
+from backend.explain import Explanation, explain, tracer
+from backend.evidence import evidence
+from backend.providers import Fake, Llama, Provider
 from backend.domain import Approval, Case, Event, Receipt, RepairOutcome
 
 logger = logging.getLogger("seatsync.requests")
@@ -28,8 +33,8 @@ def utcnow() -> datetime:
 
 
 def create_app(engine: sa.Engine, clock: Callable[[], datetime] = utcnow, *,
-               reviewer_token: str | None = None) -> FastAPI:
-    api = FastAPI(title="SeatSync", version="0.2.0")
+               reviewer_token: str | None = None, provider: Provider | None = None) -> FastAPI:
+    api = FastAPI(title="SeatSync", version="0.3.0")
 
     def local_only():
         if not reviewer_token:
@@ -54,6 +59,7 @@ def create_app(engine: sa.Engine, clock: Callable[[], datetime] = utcnow, *,
             response = await call_next(request)
             status = response.status_code
             response.headers["X-Request-ID"] = request.state.request_id
+            response.headers["X-SeatSync-Provider"] = provider.name if reviewer_token and provider else "baseline"
             response.headers["X-SeatSync-Mode"] = "local" if reviewer_token else "public"
             return response
         finally:
@@ -122,6 +128,24 @@ def create_app(engine: sa.Engine, clock: Callable[[], datetime] = utcnow, *,
             raise HTTPException(404, "Case not found")
         return rows[0]
 
+    @api.post("/api/cases/{case_id}/explanations")
+    async def explanation(case_id: int, request: Request,
+                          mode: Literal["baseline", "agent"] = "baseline") -> Explanation:
+        # Public requests always take the deterministic path, even with mode=agent.
+        selected = provider if reviewer_token and mode == "agent" else None
+        with tracer.start_as_current_span("case.explanation", record_exception=False) as span:
+            span.set_attribute("case.id", case_id)
+            span.set_attribute("request.id", request.state.request_id)
+            case = await asyncio.to_thread(detail, case_id)
+            answer = await explain(case, selected)
+            if selected:
+                current = await asyncio.to_thread(detail, case_id)
+                if evidence(current) != answer.evidence:
+                    raise HTTPException(409, "Evidence changed. Refresh the case.")
+            request.state.result = answer.fallback_reason or answer.method
+            span.set_attribute("explanation.result", request.state.result)
+            return answer
+
     api.mount("/", StaticFiles(directory="frontend/dist", html=True, check_dir=False))
     return api
 
@@ -137,5 +161,14 @@ def startup_token() -> str | None:
     return token
 
 
+def configured_provider() -> Provider | None:
+    setting = os.getenv("SEATSYNC_PROVIDER")
+    if setting == "llama":
+        return Llama()
+    if setting == "fake":
+        return Fake()
+    return None
+
+
 app = create_app(sa.create_engine(os.environ["DATABASE_URL"], pool_pre_ping=True),
-                 reviewer_token=startup_token())
+                 reviewer_token=startup_token(), provider=configured_provider())

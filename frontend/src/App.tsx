@@ -1,3 +1,4 @@
+import { Explanation } from "./Explanation"
 import { ApprovalForm, Timeline, type ReviewRecord } from "./Review"
 import { useEffect, useState } from "react"
 import {
@@ -64,8 +65,8 @@ function Evidence({ item, source }: { item: Case; source: Source }) {
   </section>
 }
 
-function Detail({item, local, reviewing, review, reload}: {
-  item: Case; local: boolean; reviewing: boolean; review: (value: boolean) => void; reload: () => void
+function Detail({item, local, provider, reviewing, review, reload}: {
+  item: Case; local: boolean; provider: string; reviewing: boolean; review: (value: boolean) => void; reload: () => void
 }) {
   let explanation: string, next: string
   switch (item.status) {
@@ -97,6 +98,8 @@ function Detail({item, local, reviewing, review, reload}: {
       <strong>{explanation}</strong>
       <div className="codes">{item.reasons.map(reason => <code key={reason}>{reason}</code>)}</div>
     </div>
+    {!reviewing && <Explanation item={item} provider={provider}
+      key={JSON.stringify([item.billing, item.provisioning, item.reasons, provider])}/>}
     <div className="line section-title"><h3>Source evidence</h3>
       <span>{item.freshness_seconds / 60} min freshness window</span>
     </div>
@@ -114,6 +117,7 @@ function Detail({item, local, reviewing, review, reload}: {
 }
 
 export function App() {
+  const [provider, setProvider] = useState("baseline")
   const [local, setLocal] = useState(false)
   const [reviewing, review] = useState(false)
   const [rows, setRows] = useState<Case[] | null>(null)
@@ -147,7 +151,9 @@ export function App() {
         if (!response.ok) throw Error()
         const data = await response.json()
         if (controller.signal.aborted) return
-        setLocal(response.headers.get("X-SeatSync-Mode") === "local")
+        const sandbox = response.headers.get("X-SeatSync-Mode") === "local"
+        setProvider(sandbox ? response.headers.get("X-SeatSync-Provider") ?? "baseline" : "baseline")
+        setLocal(sandbox)
         setRows(data)
         setError(false)
       } catch {
@@ -191,7 +197,7 @@ export function App() {
               <Status status={item.status}/><ChevronRight size={17}/>
             </button>)}
           </aside>
-          {active ? <Detail key={active.id} item={active} local={local} reviewing={reviewing} review={review} reload={() => reloadCase(active.id)}/> : <p role="status">No cases match your search.</p>}
+          {active ? <Detail key={active.id} item={active} local={local} provider={provider} reviewing={reviewing} review={review} reload={() => reloadCase(active.id)}/> : <p role="status">No cases match your search.</p>}
         </div>}
     </main>
   </>

@@ -1,0 +1,1166 @@
+[
+  {
+    "id": "synthetic-08",
+    "scenario": "both_on",
+    "events": [
+      {
+        "account_id": "synthetic-08",
+        "source": "billing",
+        "feature_key": "advanced_reports",
+        "event_id": "b70252",
+        "revision": 711,
+        "observed_at": "2026-01-01T11:53:52+00:00",
+        "entitled": true
+      },
+      {
+        "account_id": "synthetic-08",
+        "source": "provisioning",
+        "feature_key": "advanced_reports",
+        "event_id": "p37711",
+        "revision": 458,
+        "observed_at": "2026-01-01T11:48:33+00:00",
+        "enabled": true
+      }
+    ],
+    "receipts": [
+      "applied",
+      "applied"
+    ],
+    "diagnosis": "matched",
+    "action": "no_change",
+    "references": [
+      "billing:b70252",
+      "provisioning:p37711"
+    ]
+  },
+  {
+    "id": "synthetic-09",
+    "scenario": "both_off",
+    "events": [
+      {
+        "account_id": "synthetic-09",
+        "source": "billing",
+        "feature_key": "advanced_reports",
+        "event_id": "b47444",
+        "revision": 786,
+        "observed_at": "2026-01-01T11:58:08+00:00",
+        "entitled": false
+      },
+      {
+        "account_id": "synthetic-09",
+        "source": "provisioning",
+        "feature_key": "advanced_reports",
+        "event_id": "p99050",
+        "revision": 556,
+        "observed_at": "2026-01-01T11:46:10+00:00",
+        "enabled": false
+      }
+    ],
+    "receipts": [
+      "applied",
+      "applied"
+    ],
+    "diagnosis": "matched",
+    "action": "no_change",
+    "references": [
+      "billing:b47444",
+      "provisioning:p99050"
+    ]
+  },
+  {
+    "id": "synthetic-10",
+    "scenario": "missing_access",
+    "events": [
+      {
+        "account_id": "synthetic-10",
+        "source": "billing",
+        "feature_key": "advanced_reports",
+        "event_id": "b53506",
+        "revision": 607,
+        "observed_at": "2026-01-01T11:51:06+00:00",
+        "entitled": true
+      },
+      {
+        "account_id": "synthetic-10",
+        "source": "provisioning",
+        "feature_key": "advanced_reports",
+        "event_id": "p15506",
+        "revision": 79,
+        "observed_at": "2026-01-01T11:54:32+00:00",
+        "enabled": false
+      }
+    ],
+    "receipts": [
+      "applied",
+      "applied"
+    ],
+    "diagnosis": "paid_but_missing",
+    "action": "review_enable",
+    "references": [
+      "billing:b53506",
+      "provisioning:p15506"
+    ]
+  },
+  {
+    "id": "synthetic-11",
+    "scenario": "unexpected_access",
+    "events": [
+      {
+        "account_id": "synthetic-11",
+        "source": "billing",
+        "feature_key": "advanced_reports",
+        "event_id": "b77703",
+        "revision": 248,
+        "observed_at": "2026-01-01T11:46:32+00:00",
+        "entitled": false
+      },
+      {
+        "account_id": "synthetic-11",
+        "source": "provisioning",
+        "feature_key": "advanced_reports",
+        "event_id": "p69551",
+        "revision": 789,
+        "observed_at": "2026-01-01T11:54:19+00:00",
+        "enabled": true
+      }
+    ],
+    "receipts": [
+      "applied",
+      "applied"
+    ],
+    "diagnosis": "review_only",
+    "action": "investigate",
+    "references": [
+      "billing:b77703",
+      "provisioning:p69551"
+    ]
+  },
+  {
+    "id": "synthetic-12",
+    "scenario": "no_billing",
+    "events": [
+      {
+        "account_id": "synthetic-12",
+        "source": "provisioning",
+        "feature_key": "advanced_reports",
+        "event_id": "p28160",
+        "revision": 782,
+        "observed_at": "2026-01-01T11:54:05+00:00",
+        "enabled": true
+      }
+    ],
+    "receipts": [
+      "applied"
+    ],
+    "diagnosis": "insufficient_evidence",
+    "action": "refresh",
+    "references": [
+      "provisioning:p28160"
+    ]
+  },
+  {
+    "id": "synthetic-13",
+    "scenario": "no_provisioning",
+    "events": [
+      {
+        "account_id": "synthetic-13",
+        "source": "billing",
+        "feature_key": "advanced_reports",
+        "event_id": "b40247",
+        "revision": 203,
+        "observed_at": "2026-01-01T11:45:43+00:00",
+        "entitled": true
+      }
+    ],
+    "receipts": [
+      "applied"
+    ],
+    "diagnosis": "insufficient_evidence",
+    "action": "refresh",
+    "references": [
+      "billing:b40247"
+    ]
+  },
+  {
+    "id": "synthetic-14",
+    "scenario": "stale_billing",
+    "events": [
+      {
+        "account_id": "synthetic-14",
+        "source": "billing",
+        "feature_key": "advanced_reports",
+        "event_id": "b19228",
+        "revision": 678,
+        "observed_at": "2026-01-01T11:44:59+00:00",
+        "entitled": true
+      },
+      {
+        "account_id": "synthetic-14",
+        "source": "provisioning",
+        "feature_key": "advanced_reports",
+        "event_id": "p13435",
+        "revision": 502,
+        "observed_at": "2026-01-01T11:58:54+00:00",
+        "enabled": false
+      }
+    ],
+    "receipts": [
+      "applied",
+      "applied"
+    ],
+    "diagnosis": "insufficient_evidence",
+    "action": "refresh",
+    "references": [
+      "billing:b19228",
+      "provisioning:p13435"
+    ]
+  },
+  {
+    "id": "synthetic-15",
+    "scenario": "stale_provisioning",
+    "events": [
+      {
+        "account_id": "synthetic-15",
+        "source": "billing",
+        "feature_key": "advanced_reports",
+        "event_id": "b92098",
+        "revision": 92,
+        "observed_at": "2026-01-01T11:47:42+00:00",
+        "entitled": false
+      },
+      {
+        "account_id": "synthetic-15",
+        "source": "provisioning",
+        "feature_key": "advanced_reports",
+        "event_id": "p48166",
+        "revision": 601,
+        "observed_at": "2026-01-01T11:44:59+00:00",
+        "enabled": true
+      }
+    ],
+    "receipts": [
+      "applied",
+      "applied"
+    ],
+    "diagnosis": "insufficient_evidence",
+    "action": "refresh",
+    "references": [
+      "billing:b92098",
+      "provisioning:p48166"
+    ]
+  },
+  {
+    "id": "synthetic-16",
+    "scenario": "duplicate_billing",
+    "events": [
+      {
+        "account_id": "synthetic-16",
+        "source": "billing",
+        "feature_key": "advanced_reports",
+        "event_id": "b37616",
+        "revision": 79,
+        "observed_at": "2026-01-01T11:58:46+00:00",
+        "entitled": true
+      },
+      {
+        "account_id": "synthetic-16",
+        "source": "billing",
+        "feature_key": "advanced_reports",
+        "event_id": "b37616",
+        "revision": 79,
+        "observed_at": "2026-01-01T11:58:46+00:00",
+        "entitled": true
+      },
+      {
+        "account_id": "synthetic-16",
+        "source": "provisioning",
+        "feature_key": "advanced_reports",
+        "event_id": "p19689",
+        "revision": 416,
+        "observed_at": "2026-01-01T11:55:18+00:00",
+        "enabled": false
+      }
+    ],
+    "receipts": [
+      "applied",
+      "duplicate",
+      "applied"
+    ],
+    "diagnosis": "paid_but_missing",
+    "action": "review_enable",
+    "references": [
+      "billing:b37616",
+      "provisioning:p19689"
+    ]
+  },
+  {
+    "id": "synthetic-17",
+    "scenario": "duplicate_provisioning",
+    "events": [
+      {
+        "account_id": "synthetic-17",
+        "source": "billing",
+        "feature_key": "advanced_reports",
+        "event_id": "b77811",
+        "revision": 490,
+        "observed_at": "2026-01-01T11:51:12+00:00",
+        "entitled": true
+      },
+      {
+        "account_id": "synthetic-17",
+        "source": "provisioning",
+        "feature_key": "advanced_reports",
+        "event_id": "p19789",
+        "revision": 292,
+        "observed_at": "2026-01-01T11:58:41+00:00",
+        "enabled": true
+      },
+      {
+        "account_id": "synthetic-17",
+        "source": "provisioning",
+        "feature_key": "advanced_reports",
+        "event_id": "p19789",
+        "revision": 292,
+        "observed_at": "2026-01-01T11:58:41+00:00",
+        "enabled": true
+      }
+    ],
+    "receipts": [
+      "applied",
+      "applied",
+      "duplicate"
+    ],
+    "diagnosis": "matched",
+    "action": "no_change",
+    "references": [
+      "billing:b77811",
+      "provisioning:p19789"
+    ]
+  },
+  {
+    "id": "synthetic-18",
+    "scenario": "older_billing",
+    "events": [
+      {
+        "account_id": "synthetic-18",
+        "source": "billing",
+        "feature_key": "advanced_reports",
+        "event_id": "b90992",
+        "revision": 119,
+        "observed_at": "2026-01-01T11:57:42+00:00",
+        "entitled": false
+      },
+      {
+        "account_id": "synthetic-18",
+        "source": "billing",
+        "feature_key": "advanced_reports",
+        "event_id": "b90992old",
+        "revision": 118,
+        "observed_at": "2026-01-01T11:57:42+00:00",
+        "entitled": true
+      },
+      {
+        "account_id": "synthetic-18",
+        "source": "provisioning",
+        "feature_key": "advanced_reports",
+        "event_id": "p73315",
+        "revision": 799,
+        "observed_at": "2026-01-01T11:49:46+00:00",
+        "enabled": true
+      }
+    ],
+    "receipts": [
+      "applied",
+      "ignored",
+      "applied"
+    ],
+    "diagnosis": "review_only",
+    "action": "investigate",
+    "references": [
+      "billing:b90992",
+      "provisioning:p73315"
+    ]
+  },
+  {
+    "id": "synthetic-19",
+    "scenario": "older_provisioning",
+    "events": [
+      {
+        "account_id": "synthetic-19",
+        "source": "billing",
+        "feature_key": "advanced_reports",
+        "event_id": "b62366",
+        "revision": 494,
+        "observed_at": "2026-01-01T11:49:19+00:00",
+        "entitled": true
+      },
+      {
+        "account_id": "synthetic-19",
+        "source": "provisioning",
+        "feature_key": "advanced_reports",
+        "event_id": "p50811",
+        "revision": 269,
+        "observed_at": "2026-01-01T11:57:56+00:00",
+        "enabled": false
+      },
+      {
+        "account_id": "synthetic-19",
+        "source": "provisioning",
+        "feature_key": "advanced_reports",
+        "event_id": "p50811old",
+        "revision": 268,
+        "observed_at": "2026-01-01T11:57:56+00:00",
+        "enabled": true
+      }
+    ],
+    "receipts": [
+      "applied",
+      "applied",
+      "ignored"
+    ],
+    "diagnosis": "paid_but_missing",
+    "action": "review_enable",
+    "references": [
+      "billing:b62366",
+      "provisioning:p50811"
+    ]
+  },
+  {
+    "id": "synthetic-20",
+    "scenario": "conflict_id",
+    "events": [
+      {
+        "account_id": "synthetic-20",
+        "source": "billing",
+        "feature_key": "advanced_reports",
+        "event_id": "b21226",
+        "revision": 444,
+        "observed_at": "2026-01-01T11:55:44+00:00",
+        "entitled": true
+      },
+      {
+        "account_id": "synthetic-20",
+        "source": "billing",
+        "feature_key": "advanced_reports",
+        "event_id": "b21226",
+        "revision": 444,
+        "observed_at": "2026-01-01T11:55:44+00:00",
+        "entitled": false
+      },
+      {
+        "account_id": "synthetic-20",
+        "source": "provisioning",
+        "feature_key": "advanced_reports",
+        "event_id": "p16327",
+        "revision": 804,
+        "observed_at": "2026-01-01T11:58:13+00:00",
+        "enabled": true
+      }
+    ],
+    "receipts": [
+      "applied",
+      "conflict",
+      "applied"
+    ],
+    "diagnosis": "matched",
+    "action": "no_change",
+    "references": [
+      "billing:b21226",
+      "provisioning:p16327"
+    ]
+  },
+  {
+    "id": "synthetic-21",
+    "scenario": "conflict_revision",
+    "events": [
+      {
+        "account_id": "synthetic-21",
+        "source": "billing",
+        "feature_key": "advanced_reports",
+        "event_id": "b80611",
+        "revision": 326,
+        "observed_at": "2026-01-01T11:50:44+00:00",
+        "entitled": false
+      },
+      {
+        "account_id": "synthetic-21",
+        "source": "billing",
+        "feature_key": "advanced_reports",
+        "event_id": "b80611new",
+        "revision": 326,
+        "observed_at": "2026-01-01T11:50:44+00:00",
+        "entitled": true
+      },
+      {
+        "account_id": "synthetic-21",
+        "source": "provisioning",
+        "feature_key": "advanced_reports",
+        "event_id": "p94024",
+        "revision": 768,
+        "observed_at": "2026-01-01T11:58:17+00:00",
+        "enabled": true
+      }
+    ],
+    "receipts": [
+      "applied",
+      "conflict",
+      "applied"
+    ],
+    "diagnosis": "review_only",
+    "action": "investigate",
+    "references": [
+      "billing:b80611",
+      "provisioning:p94024"
+    ]
+  },
+  {
+    "id": "synthetic-22",
+    "scenario": "exact_boundary",
+    "events": [
+      {
+        "account_id": "synthetic-22",
+        "source": "billing",
+        "feature_key": "advanced_reports",
+        "event_id": "b46017",
+        "revision": 228,
+        "observed_at": "2026-01-01T11:45:00+00:00",
+        "entitled": true
+      },
+      {
+        "account_id": "synthetic-22",
+        "source": "provisioning",
+        "feature_key": "advanced_reports",
+        "event_id": "p29511",
+        "revision": 972,
+        "observed_at": "2026-01-01T11:45:00+00:00",
+        "enabled": false
+      }
+    ],
+    "receipts": [
+      "applied",
+      "applied"
+    ],
+    "diagnosis": "paid_but_missing",
+    "action": "review_enable",
+    "references": [
+      "billing:b46017",
+      "provisioning:p29511"
+    ]
+  },
+  {
+    "id": "synthetic-23",
+    "scenario": "same_source_ids",
+    "events": [
+      {
+        "account_id": "synthetic-23",
+        "source": "billing",
+        "feature_key": "advanced_reports",
+        "event_id": "shared23",
+        "revision": 109,
+        "observed_at": "2026-01-01T11:48:04+00:00",
+        "entitled": false
+      },
+      {
+        "account_id": "synthetic-23",
+        "source": "provisioning",
+        "feature_key": "advanced_reports",
+        "event_id": "shared23",
+        "revision": 24,
+        "observed_at": "2026-01-01T11:47:05+00:00",
+        "enabled": false
+      }
+    ],
+    "receipts": [
+      "applied",
+      "applied"
+    ],
+    "diagnosis": "matched",
+    "action": "no_change",
+    "references": [
+      "billing:shared23",
+      "provisioning:shared23"
+    ]
+  },
+  {
+    "id": "synthetic-24",
+    "scenario": "both_on",
+    "events": [
+      {
+        "account_id": "synthetic-24",
+        "source": "provisioning",
+        "feature_key": "advanced_reports",
+        "event_id": "p43116",
+        "revision": 338,
+        "observed_at": "2026-01-01T11:51:44+00:00",
+        "enabled": true
+      },
+      {
+        "account_id": "synthetic-24",
+        "source": "billing",
+        "feature_key": "advanced_reports",
+        "event_id": "b74528",
+        "revision": 166,
+        "observed_at": "2026-01-01T11:55:57+00:00",
+        "entitled": true
+      }
+    ],
+    "receipts": [
+      "applied",
+      "applied"
+    ],
+    "diagnosis": "matched",
+    "action": "no_change",
+    "references": [
+      "billing:b74528",
+      "provisioning:p43116"
+    ]
+  },
+  {
+    "id": "synthetic-25",
+    "scenario": "both_off",
+    "events": [
+      {
+        "account_id": "synthetic-25",
+        "source": "provisioning",
+        "feature_key": "advanced_reports",
+        "event_id": "p59391",
+        "revision": 9,
+        "observed_at": "2026-01-01T11:52:46+00:00",
+        "enabled": false
+      },
+      {
+        "account_id": "synthetic-25",
+        "source": "billing",
+        "feature_key": "advanced_reports",
+        "event_id": "b37030",
+        "revision": 998,
+        "observed_at": "2026-01-01T11:50:16+00:00",
+        "entitled": false
+      }
+    ],
+    "receipts": [
+      "applied",
+      "applied"
+    ],
+    "diagnosis": "matched",
+    "action": "no_change",
+    "references": [
+      "billing:b37030",
+      "provisioning:p59391"
+    ]
+  },
+  {
+    "id": "synthetic-26",
+    "scenario": "missing_access",
+    "events": [
+      {
+        "account_id": "synthetic-26",
+        "source": "provisioning",
+        "feature_key": "advanced_reports",
+        "event_id": "p56741",
+        "revision": 9,
+        "observed_at": "2026-01-01T11:54:57+00:00",
+        "enabled": false
+      },
+      {
+        "account_id": "synthetic-26",
+        "source": "billing",
+        "feature_key": "advanced_reports",
+        "event_id": "b16259",
+        "revision": 923,
+        "observed_at": "2026-01-01T11:49:39+00:00",
+        "entitled": true
+      }
+    ],
+    "receipts": [
+      "applied",
+      "applied"
+    ],
+    "diagnosis": "paid_but_missing",
+    "action": "review_enable",
+    "references": [
+      "billing:b16259",
+      "provisioning:p56741"
+    ]
+  },
+  {
+    "id": "synthetic-27",
+    "scenario": "unexpected_access",
+    "events": [
+      {
+        "account_id": "synthetic-27",
+        "source": "provisioning",
+        "feature_key": "advanced_reports",
+        "event_id": "p68747",
+        "revision": 547,
+        "observed_at": "2026-01-01T11:52:39+00:00",
+        "enabled": true
+      },
+      {
+        "account_id": "synthetic-27",
+        "source": "billing",
+        "feature_key": "advanced_reports",
+        "event_id": "b16538",
+        "revision": 444,
+        "observed_at": "2026-01-01T11:57:07+00:00",
+        "entitled": false
+      }
+    ],
+    "receipts": [
+      "applied",
+      "applied"
+    ],
+    "diagnosis": "review_only",
+    "action": "investigate",
+    "references": [
+      "billing:b16538",
+      "provisioning:p68747"
+    ]
+  },
+  {
+    "id": "synthetic-28",
+    "scenario": "no_billing",
+    "events": [
+      {
+        "account_id": "synthetic-28",
+        "source": "provisioning",
+        "feature_key": "advanced_reports",
+        "event_id": "p76306",
+        "revision": 808,
+        "observed_at": "2026-01-01T11:52:52+00:00",
+        "enabled": true
+      }
+    ],
+    "receipts": [
+      "applied"
+    ],
+    "diagnosis": "insufficient_evidence",
+    "action": "refresh",
+    "references": [
+      "provisioning:p76306"
+    ]
+  },
+  {
+    "id": "synthetic-29",
+    "scenario": "no_provisioning",
+    "events": [
+      {
+        "account_id": "synthetic-29",
+        "source": "billing",
+        "feature_key": "advanced_reports",
+        "event_id": "b39335",
+        "revision": 416,
+        "observed_at": "2026-01-01T11:56:16+00:00",
+        "entitled": true
+      }
+    ],
+    "receipts": [
+      "applied"
+    ],
+    "diagnosis": "insufficient_evidence",
+    "action": "refresh",
+    "references": [
+      "billing:b39335"
+    ]
+  },
+  {
+    "id": "synthetic-30",
+    "scenario": "stale_billing",
+    "events": [
+      {
+        "account_id": "synthetic-30",
+        "source": "provisioning",
+        "feature_key": "advanced_reports",
+        "event_id": "p84649",
+        "revision": 409,
+        "observed_at": "2026-01-01T11:59:22+00:00",
+        "enabled": false
+      },
+      {
+        "account_id": "synthetic-30",
+        "source": "billing",
+        "feature_key": "advanced_reports",
+        "event_id": "b71652",
+        "revision": 865,
+        "observed_at": "2026-01-01T10:00:00+00:00",
+        "entitled": true
+      }
+    ],
+    "receipts": [
+      "applied",
+      "applied"
+    ],
+    "diagnosis": "insufficient_evidence",
+    "action": "refresh",
+    "references": [
+      "billing:b71652",
+      "provisioning:p84649"
+    ]
+  },
+  {
+    "id": "synthetic-31",
+    "scenario": "stale_provisioning",
+    "events": [
+      {
+        "account_id": "synthetic-31",
+        "source": "provisioning",
+        "feature_key": "advanced_reports",
+        "event_id": "p94618",
+        "revision": 747,
+        "observed_at": "2026-01-01T10:00:00+00:00",
+        "enabled": true
+      },
+      {
+        "account_id": "synthetic-31",
+        "source": "billing",
+        "feature_key": "advanced_reports",
+        "event_id": "b89992",
+        "revision": 711,
+        "observed_at": "2026-01-01T11:45:18+00:00",
+        "entitled": false
+      }
+    ],
+    "receipts": [
+      "applied",
+      "applied"
+    ],
+    "diagnosis": "insufficient_evidence",
+    "action": "refresh",
+    "references": [
+      "billing:b89992",
+      "provisioning:p94618"
+    ]
+  },
+  {
+    "id": "synthetic-32",
+    "scenario": "duplicate_billing",
+    "events": [
+      {
+        "account_id": "synthetic-32",
+        "source": "provisioning",
+        "feature_key": "advanced_reports",
+        "event_id": "p59344",
+        "revision": 564,
+        "observed_at": "2026-01-01T11:49:05+00:00",
+        "enabled": false
+      },
+      {
+        "account_id": "synthetic-32",
+        "source": "billing",
+        "feature_key": "advanced_reports",
+        "event_id": "b95568",
+        "revision": 668,
+        "observed_at": "2026-01-01T12:00:00+00:00",
+        "entitled": true
+      },
+      {
+        "account_id": "synthetic-32",
+        "source": "billing",
+        "feature_key": "advanced_reports",
+        "event_id": "b95568",
+        "revision": 668,
+        "observed_at": "2026-01-01T12:00:00+00:00",
+        "entitled": true
+      }
+    ],
+    "receipts": [
+      "applied",
+      "applied",
+      "duplicate"
+    ],
+    "diagnosis": "paid_but_missing",
+    "action": "review_enable",
+    "references": [
+      "billing:b95568",
+      "provisioning:p59344"
+    ]
+  },
+  {
+    "id": "synthetic-33",
+    "scenario": "duplicate_provisioning",
+    "events": [
+      {
+        "account_id": "synthetic-33",
+        "source": "provisioning",
+        "feature_key": "advanced_reports",
+        "event_id": "p77582",
+        "revision": 932,
+        "observed_at": "2026-01-01T11:56:36+00:00",
+        "enabled": true
+      },
+      {
+        "account_id": "synthetic-33",
+        "source": "provisioning",
+        "feature_key": "advanced_reports",
+        "event_id": "p77582",
+        "revision": 932,
+        "observed_at": "2026-01-01T11:56:36+00:00",
+        "enabled": true
+      },
+      {
+        "account_id": "synthetic-33",
+        "source": "billing",
+        "feature_key": "advanced_reports",
+        "event_id": "b27201",
+        "revision": 322,
+        "observed_at": "2026-01-01T11:54:48+00:00",
+        "entitled": true
+      }
+    ],
+    "receipts": [
+      "applied",
+      "duplicate",
+      "applied"
+    ],
+    "diagnosis": "matched",
+    "action": "no_change",
+    "references": [
+      "billing:b27201",
+      "provisioning:p77582"
+    ]
+  },
+  {
+    "id": "synthetic-34",
+    "scenario": "older_billing",
+    "events": [
+      {
+        "account_id": "synthetic-34",
+        "source": "provisioning",
+        "feature_key": "advanced_reports",
+        "event_id": "p53159",
+        "revision": 678,
+        "observed_at": "2026-01-01T11:51:09+00:00",
+        "enabled": true
+      },
+      {
+        "account_id": "synthetic-34",
+        "source": "billing",
+        "feature_key": "advanced_reports",
+        "event_id": "b72917",
+        "revision": 384,
+        "observed_at": "2026-01-01T11:56:55+00:00",
+        "entitled": false
+      },
+      {
+        "account_id": "synthetic-34",
+        "source": "billing",
+        "feature_key": "advanced_reports",
+        "event_id": "b72917old",
+        "revision": 383,
+        "observed_at": "2026-01-01T11:56:55+00:00",
+        "entitled": true
+      }
+    ],
+    "receipts": [
+      "applied",
+      "applied",
+      "ignored"
+    ],
+    "diagnosis": "review_only",
+    "action": "investigate",
+    "references": [
+      "billing:b72917",
+      "provisioning:p53159"
+    ]
+  },
+  {
+    "id": "synthetic-35",
+    "scenario": "older_provisioning",
+    "events": [
+      {
+        "account_id": "synthetic-35",
+        "source": "provisioning",
+        "feature_key": "advanced_reports",
+        "event_id": "p54275",
+        "revision": 750,
+        "observed_at": "2026-01-01T11:51:12+00:00",
+        "enabled": false
+      },
+      {
+        "account_id": "synthetic-35",
+        "source": "provisioning",
+        "feature_key": "advanced_reports",
+        "event_id": "p54275old",
+        "revision": 749,
+        "observed_at": "2026-01-01T11:51:12+00:00",
+        "enabled": true
+      },
+      {
+        "account_id": "synthetic-35",
+        "source": "billing",
+        "feature_key": "advanced_reports",
+        "event_id": "b37043",
+        "revision": 648,
+        "observed_at": "2026-01-01T11:56:43+00:00",
+        "entitled": true
+      }
+    ],
+    "receipts": [
+      "applied",
+      "ignored",
+      "applied"
+    ],
+    "diagnosis": "paid_but_missing",
+    "action": "review_enable",
+    "references": [
+      "billing:b37043",
+      "provisioning:p54275"
+    ]
+  },
+  {
+    "id": "synthetic-36",
+    "scenario": "conflict_id",
+    "events": [
+      {
+        "account_id": "synthetic-36",
+        "source": "provisioning",
+        "feature_key": "advanced_reports",
+        "event_id": "p33664",
+        "revision": 832,
+        "observed_at": "2026-01-01T11:45:41+00:00",
+        "enabled": true
+      },
+      {
+        "account_id": "synthetic-36",
+        "source": "billing",
+        "feature_key": "advanced_reports",
+        "event_id": "b76689",
+        "revision": 975,
+        "observed_at": "2026-01-01T11:53:09+00:00",
+        "entitled": true
+      },
+      {
+        "account_id": "synthetic-36",
+        "source": "billing",
+        "feature_key": "advanced_reports",
+        "event_id": "b76689",
+        "revision": 975,
+        "observed_at": "2026-01-01T11:53:09+00:00",
+        "entitled": false
+      }
+    ],
+    "receipts": [
+      "applied",
+      "applied",
+      "conflict"
+    ],
+    "diagnosis": "matched",
+    "action": "no_change",
+    "references": [
+      "billing:b76689",
+      "provisioning:p33664"
+    ]
+  },
+  {
+    "id": "synthetic-37",
+    "scenario": "conflict_revision",
+    "events": [
+      {
+        "account_id": "synthetic-37",
+        "source": "provisioning",
+        "feature_key": "advanced_reports",
+        "event_id": "p72230",
+        "revision": 740,
+        "observed_at": "2026-01-01T11:47:25+00:00",
+        "enabled": true
+      },
+      {
+        "account_id": "synthetic-37",
+        "source": "billing",
+        "feature_key": "advanced_reports",
+        "event_id": "b34651",
+        "revision": 58,
+        "observed_at": "2026-01-01T11:53:27+00:00",
+        "entitled": false
+      },
+      {
+        "account_id": "synthetic-37",
+        "source": "billing",
+        "feature_key": "advanced_reports",
+        "event_id": "b34651new",
+        "revision": 58,
+        "observed_at": "2026-01-01T11:53:27+00:00",
+        "entitled": true
+      }
+    ],
+    "receipts": [
+      "applied",
+      "applied",
+      "conflict"
+    ],
+    "diagnosis": "review_only",
+    "action": "investigate",
+    "references": [
+      "billing:b34651",
+      "provisioning:p72230"
+    ]
+  },
+  {
+    "id": "synthetic-38",
+    "scenario": "exact_boundary",
+    "events": [
+      {
+        "account_id": "synthetic-38",
+        "source": "provisioning",
+        "feature_key": "advanced_reports",
+        "event_id": "p11637",
+        "revision": 577,
+        "observed_at": "2026-01-01T11:45:00+00:00",
+        "enabled": false
+      },
+      {
+        "account_id": "synthetic-38",
+        "source": "billing",
+        "feature_key": "advanced_reports",
+        "event_id": "b44444",
+        "revision": 91,
+        "observed_at": "2026-01-01T11:45:00+00:00",
+        "entitled": true
+      }
+    ],
+    "receipts": [
+      "applied",
+      "applied"
+    ],
+    "diagnosis": "paid_but_missing",
+    "action": "review_enable",
+    "references": [
+      "billing:b44444",
+      "provisioning:p11637"
+    ]
+  },
+  {
+    "id": "synthetic-39",
+    "scenario": "same_source_ids",
+    "events": [
+      {
+        "account_id": "synthetic-39",
+        "source": "provisioning",
+        "feature_key": "advanced_reports",
+        "event_id": "shared39",
+        "revision": 825,
+        "observed_at": "2026-01-01T11:46:16+00:00",
+        "enabled": false
+      },
+      {
+        "account_id": "synthetic-39",
+        "source": "billing",
+        "feature_key": "advanced_reports",
+        "event_id": "shared39",
+        "revision": 555,
+        "observed_at": "2026-01-01T11:50:52+00:00",
+        "entitled": false
+      }
+    ],
+    "receipts": [
+      "applied",
+      "applied"
+    ],
+    "diagnosis": "matched",
+    "action": "no_change",
+    "references": [
+      "billing:shared39",
+      "provisioning:shared39"
+    ]
+  }
+]

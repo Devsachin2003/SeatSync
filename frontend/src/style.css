@@ -125,3 +125,14 @@ summary { cursor: pointer; color: var(--teal); font-size: 12px; margin-bottom: 6
   .next .primary { grid-column: 2; margin-left: 0 }
   .modes { flex-wrap: wrap; justify-content: end; gap: 4px }
 }
+.explain-buttons, .explain-buttons button, .citations, .citations a { display: flex; align-items: center; gap: 7px }
+.explain-buttons, .citations { margin-top: 12px; flex-wrap: wrap; color: var(--muted); font-size: 13px }
+.explain-buttons button { padding: 8px 11px; border-radius: 7px; font-size: 13px; font-weight: 550; color: #28405a }
+.explain-buttons button:first-child, .citations a { color: var(--teal) }
+.answer { padding: 14px 16px; margin-top: 12px; border-left: 3px solid var(--teal); background: #eff9f8; line-height: 1.55 }
+.answer code { margin-left: 10px }
+.answer p { margin-top: 5px }
+.citations { gap: 18px; margin-top: 8px }
+.citations a { text-underline-offset: 3px }
+.source:target { outline: 2px solid var(--teal); outline-offset: 2px }
+.explanation [role=alert] { text-align: left; padding: 10px 0 0; color: #9b370e }

@@ -16,17 +16,33 @@ anyio==4.16.0
     # via
     #   -c backend/requirements.lock
     #   httpx
+    #   mcp
+    #   sse-starlette
     #   starlette
+attrs==26.1.0
+    # via
+    #   -c backend/requirements.lock
+    #   jsonschema
+    #   referencing
 certifi==2026.11.20
     # via
+    #   -c backend/requirements.lock
     #   httpcore
     #   httpx
+cffi==2.1.1 ; platform_python_implementation != 'PyPy'
+    # via
+    #   -c backend/requirements.lock
+    #   cryptography
 click==8.5.1
     # via
     #   -c backend/requirements.lock
     #   uvicorn
 colorama==0.4.6 ; sys_platform == 'win32'
     # via pytest
+cryptography==51.0.1
+    # via
+    #   -c backend/requirements.lock
+    #   pyjwt
 fastapi==0.121.3
     # via
     #   -c backend/requirements.lock
@@ -41,16 +57,37 @@ h11==0.16.0
     #   httpcore
     #   uvicorn
 httpcore==1.0.9
-    # via httpx
+    # via
+    #   -c backend/requirements.lock
+    #   httpx
 httpx==0.28.1
-    # via -r backend/requirements-dev.in
+    # via
+    #   -c backend/requirements.lock
+    #   -r backend/requirements.in
+    #   mcp
+httpx-sse==0.4.3
+    # via
+    #   -c backend/requirements.lock
+    #   mcp
 idna==3.22
     # via
     #   -c backend/requirements.lock
     #   anyio
     #   httpx
+importlib-metadata==8.7.1
+    # via
+    #   -c backend/requirements.lock
+    #   opentelemetry-api
 iniconfig==2.3.1
     # via pytest
+jsonschema==4.26.0
+    # via
+    #   -c backend/requirements.lock
+    #   mcp
+jsonschema-specifications==2025.9.1
+    # via
+    #   -c backend/requirements.lock
+    #   jsonschema
 mako==1.4.3
     # via
     #   -c backend/requirements.lock
@@ -59,6 +96,23 @@ markupsafe==3.0.4
     # via
     #   -c backend/requirements.lock
     #   mako
+mcp==1.26.0
+    # via
+    #   -c backend/requirements.lock
+    #   -r backend/requirements.in
+opentelemetry-api==1.39.1
+    # via
+    #   -c backend/requirements.lock
+    #   opentelemetry-sdk
+    #   opentelemetry-semantic-conventions
+opentelemetry-sdk==1.39.1
+    # via
+    #   -c backend/requirements.lock
+    #   -r backend/requirements.in
+opentelemetry-semantic-conventions==0.60b1
+    # via
+    #   -c backend/requirements.lock
+    #   opentelemetry-sdk
 packaging==26.4
     # via pytest
 pluggy==1.7.0
@@ -71,44 +125,94 @@ psycopg-binary==3.2.13 ; implementation_name != 'pypy'
     # via
     #   -c backend/requirements.lock
     #   psycopg
+pycparser==3.12 ; implementation_name != 'PyPy' and platform_python_implementation != 'PyPy'
+    # via
+    #   -c backend/requirements.lock
+    #   cffi
 pydantic==2.12.4
     # via
     #   -c backend/requirements.lock
     #   -r backend/requirements.in
     #   fastapi
+    #   mcp
+    #   pydantic-settings
 pydantic-core==2.41.5
     # via
     #   -c backend/requirements.lock
     #   pydantic
+pydantic-settings==2.16.4
+    # via
+    #   -c backend/requirements.lock
+    #   mcp
 pygments==2.21.0
     # via pytest
+pyjwt==2.15.1
+    # via
+    #   -c backend/requirements.lock
+    #   mcp
 pytest==9.0.1
     # via -r backend/requirements-dev.in
+python-dotenv==1.2.4
+    # via
+    #   -c backend/requirements.lock
+    #   pydantic-settings
+python-multipart==0.0.34
+    # via
+    #   -c backend/requirements.lock
+    #   mcp
+pywin32==312 ; sys_platform == 'win32'
+    # via
+    #   -c backend/requirements.lock
+    #   mcp
+referencing==0.37.0
+    # via
+    #   -c backend/requirements.lock
+    #   jsonschema
+    #   jsonschema-specifications
+rpds-py==2026.9.1
+    # via
+    #   -c backend/requirements.lock
+    #   jsonschema
+    #   referencing
 sqlalchemy==2.0.44
     # via
     #   -c backend/requirements.lock
     #   -r backend/requirements.in
     #   alembic
+sse-starlette==4.0.1
+    # via
+    #   -c backend/requirements.lock
+    #   mcp
 starlette==0.50.0
     # via
     #   -c backend/requirements.lock
     #   fastapi
+    #   mcp
+    #   sse-starlette
 typing-extensions==4.16.0
     # via
     #   -c backend/requirements.lock
     #   alembic
     #   anyio
     #   fastapi
+    #   mcp
+    #   opentelemetry-api
+    #   opentelemetry-sdk
+    #   opentelemetry-semantic-conventions
     #   psycopg
     #   pydantic
     #   pydantic-core
+    #   pydantic-settings
+    #   referencing
     #   sqlalchemy
     #   starlette
     #   typing-inspection
 typing-inspection==0.4.5
     # via
     #   -c backend/requirements.lock
+    #   mcp
     #   pydantic
+    #   pydantic-settings
 tzdata==2026.6 ; sys_platform == 'win32'
     # via
     #   -c backend/requirements.lock
@@ -117,3 +221,8 @@ uvicorn==0.38.0
     # via
     #   -c backend/requirements.lock
     #   -r backend/requirements.in
+    #   mcp
+zipp==4.1.2
+    # via
+    #   -c backend/requirements.lock
+    #   importlib-metadata

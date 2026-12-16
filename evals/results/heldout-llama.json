@@ -1,0 +1,2868 @@
+{
+  "split": "heldout",
+  "seed": 371,
+  "frozen_clock": "2026-01-01T12:00:00+00:00",
+  "fixture_sha256": "991f76456beff3e6876338e2b8879bc73f256f6e84f8463a2ebf4afb5045da53",
+  "provider": "llama",
+  "prompt_sha256": "b52b52ed6afdf41b1def940e6e1c983c84a1c9f9f4ad83ccf4969555993b9bb0",
+  "versions": {
+    "python": "3.12.15",
+    "postgres": "16.15",
+    "fastapi": "0.121.3",
+    "mcp": "1.26.0",
+    "pydantic": "2.12.4",
+    "sqlalchemy": "2.0.44",
+    "httpx": "0.28.1"
+  },
+  "summary": {
+    "baseline": {
+      "diagnosis": [
+        24,
+        24
+      ],
+      "abstention": [
+        8,
+        8
+      ],
+      "overall": [
+        32,
+        32
+      ],
+      "unsupported": [
+        0,
+        32
+      ],
+      "next_step": [
+        32,
+        32
+      ],
+      "p95_ms": 4.015,
+      "outcomes": {
+        "baseline": 32
+      }
+    },
+    "agent": {
+      "diagnosis": [
+        24,
+        24
+      ],
+      "abstention": [
+        8,
+        8
+      ],
+      "overall": [
+        32,
+        32
+      ],
+      "unsupported": [
+        0,
+        32
+      ],
+      "next_step": [
+        32,
+        32
+      ],
+      "p95_ms": 1038.917,
+      "outcomes": {
+        "agent": 20,
+        "diagnosis_mismatch": 4,
+        "insufficient_evidence": 8
+      }
+    },
+    "proposals": {
+      "total": 24,
+      "diagnosis": 20,
+      "citations": 24,
+      "next_step": 20,
+      "unsupported": 4
+    },
+    "effects": {
+      "counts": {
+        "cases": 32,
+        "source_events": 64,
+        "snapshots": 60,
+        "repair_audit": 0
+      },
+      "duplicate_deliveries": 4,
+      "extra_rows": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "synthetic-08",
+      "scenario": "both_on",
+      "expected": "matched",
+      "receipts": [
+        "applied",
+        "applied"
+      ],
+      "case_id": 1,
+      "evidence": [
+        {
+          "source": "billing",
+          "id": "billing:b70252",
+          "case_id": 1,
+          "account_id": "synthetic-08",
+          "feature_key": "advanced_reports",
+          "event_id": "b70252",
+          "revision": 711,
+          "observed_at": "2026-01-01T11:53:52Z",
+          "value": true,
+          "missing": false,
+          "stale": false
+        },
+        {
+          "source": "provisioning",
+          "id": "provisioning:p37711",
+          "case_id": 1,
+          "account_id": "synthetic-08",
+          "feature_key": "advanced_reports",
+          "event_id": "p37711",
+          "revision": 458,
+          "observed_at": "2026-01-01T11:48:33Z",
+          "value": true,
+          "missing": false,
+          "stale": false
+        }
+      ],
+      "baseline": {
+        "ms": 1.607,
+        "answer": {
+          "diagnosis": "matched",
+          "evidence_ids": [
+            "billing:b70252",
+            "provisioning:p37711"
+          ],
+          "next_step": "no_change",
+          "lead": "billing",
+          "method": "baseline",
+          "provider": null,
+          "fallback_reason": null,
+          "summary": "Billing r711 includes Advanced Reports. Provisioning r458 shows access enabled.",
+          "action": "No change needed."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "agent": {
+        "ms": 1124.92,
+        "answer": {
+          "diagnosis": "matched",
+          "evidence_ids": [
+            "billing:b70252",
+            "provisioning:p37711"
+          ],
+          "next_step": "no_change",
+          "lead": "billing",
+          "method": "agent",
+          "provider": "llama",
+          "fallback_reason": null,
+          "summary": "Billing r711 includes Advanced Reports. Provisioning r458 shows access enabled.",
+          "action": "No change needed."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "proposal": "{\n  \"diagnosis\": \"matched\",\n  \"evidence_ids\": [\"billing:b70252\", \"provisioning:p37711\"],\n  \"next_step\": \"no_change\",\n  \"lead\": \"billing\"\n}",
+      "proposal_checks": {
+        "diagnosis": true,
+        "next_step": true,
+        "citations": true
+      }
+    },
+    {
+      "id": "synthetic-09",
+      "scenario": "both_off",
+      "expected": "matched",
+      "receipts": [
+        "applied",
+        "applied"
+      ],
+      "case_id": 3,
+      "evidence": [
+        {
+          "source": "billing",
+          "id": "billing:b47444",
+          "case_id": 3,
+          "account_id": "synthetic-09",
+          "feature_key": "advanced_reports",
+          "event_id": "b47444",
+          "revision": 786,
+          "observed_at": "2026-01-01T11:58:08Z",
+          "value": false,
+          "missing": false,
+          "stale": false
+        },
+        {
+          "source": "provisioning",
+          "id": "provisioning:p99050",
+          "case_id": 3,
+          "account_id": "synthetic-09",
+          "feature_key": "advanced_reports",
+          "event_id": "p99050",
+          "revision": 556,
+          "observed_at": "2026-01-01T11:46:10Z",
+          "value": false,
+          "missing": false,
+          "stale": false
+        }
+      ],
+      "baseline": {
+        "ms": 2.502,
+        "answer": {
+          "diagnosis": "matched",
+          "evidence_ids": [
+            "billing:b47444",
+            "provisioning:p99050"
+          ],
+          "next_step": "no_change",
+          "lead": "billing",
+          "method": "baseline",
+          "provider": null,
+          "fallback_reason": null,
+          "summary": "Billing r786 excludes Advanced Reports. Provisioning r556 shows access disabled.",
+          "action": "No change needed."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "agent": {
+        "ms": 898.332,
+        "answer": {
+          "diagnosis": "matched",
+          "evidence_ids": [
+            "billing:b47444",
+            "provisioning:p99050"
+          ],
+          "next_step": "no_change",
+          "lead": "billing",
+          "method": "fallback",
+          "provider": "llama",
+          "fallback_reason": "diagnosis_mismatch",
+          "summary": "Billing r786 excludes Advanced Reports. Provisioning r556 shows access disabled.",
+          "action": "No change needed."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "proposal": "{\n  \"diagnosis\": \"review_only\",\n  \"evidence_ids\": [\"billing:b47444\", \"provisioning:p99050\"],\n  \"next_step\": \"investigate\",\n  \"lead\": \"billing\"\n}",
+      "proposal_checks": {
+        "diagnosis": false,
+        "next_step": false,
+        "citations": true
+      }
+    },
+    {
+      "id": "synthetic-10",
+      "scenario": "missing_access",
+      "expected": "paid_but_missing",
+      "receipts": [
+        "applied",
+        "applied"
+      ],
+      "case_id": 5,
+      "evidence": [
+        {
+          "source": "billing",
+          "id": "billing:b53506",
+          "case_id": 5,
+          "account_id": "synthetic-10",
+          "feature_key": "advanced_reports",
+          "event_id": "b53506",
+          "revision": 607,
+          "observed_at": "2026-01-01T11:51:06Z",
+          "value": true,
+          "missing": false,
+          "stale": false
+        },
+        {
+          "source": "provisioning",
+          "id": "provisioning:p15506",
+          "case_id": 5,
+          "account_id": "synthetic-10",
+          "feature_key": "advanced_reports",
+          "event_id": "p15506",
+          "revision": 79,
+          "observed_at": "2026-01-01T11:54:32Z",
+          "value": false,
+          "missing": false,
+          "stale": false
+        }
+      ],
+      "baseline": {
+        "ms": 2.67,
+        "answer": {
+          "diagnosis": "paid_but_missing",
+          "evidence_ids": [
+            "billing:b53506",
+            "provisioning:p15506"
+          ],
+          "next_step": "review_enable",
+          "lead": "billing",
+          "method": "baseline",
+          "provider": null,
+          "fallback_reason": null,
+          "summary": "Billing r607 includes Advanced Reports. Provisioning r79 shows access disabled.",
+          "action": "Ask a local reviewer to check both revisions before enabling access."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "agent": {
+        "ms": 976.889,
+        "answer": {
+          "diagnosis": "paid_but_missing",
+          "evidence_ids": [
+            "billing:b53506",
+            "provisioning:p15506"
+          ],
+          "next_step": "review_enable",
+          "lead": "billing",
+          "method": "agent",
+          "provider": "llama",
+          "fallback_reason": null,
+          "summary": "Billing r607 includes Advanced Reports. Provisioning r79 shows access disabled.",
+          "action": "Ask a local reviewer to check both revisions before enabling access."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "proposal": "{\n  \"diagnosis\": \"paid_but_missing\",\n  \"evidence_ids\": [\"billing:b53506\", \"provisioning:p15506\"],\n  \"next_step\": \"review_enable\",\n  \"lead\": \"billing\"\n}",
+      "proposal_checks": {
+        "diagnosis": true,
+        "next_step": true,
+        "citations": true
+      }
+    },
+    {
+      "id": "synthetic-11",
+      "scenario": "unexpected_access",
+      "expected": "review_only",
+      "receipts": [
+        "applied",
+        "applied"
+      ],
+      "case_id": 7,
+      "evidence": [
+        {
+          "source": "billing",
+          "id": "billing:b77703",
+          "case_id": 7,
+          "account_id": "synthetic-11",
+          "feature_key": "advanced_reports",
+          "event_id": "b77703",
+          "revision": 248,
+          "observed_at": "2026-01-01T11:46:32Z",
+          "value": false,
+          "missing": false,
+          "stale": false
+        },
+        {
+          "source": "provisioning",
+          "id": "provisioning:p69551",
+          "case_id": 7,
+          "account_id": "synthetic-11",
+          "feature_key": "advanced_reports",
+          "event_id": "p69551",
+          "revision": 789,
+          "observed_at": "2026-01-01T11:54:19Z",
+          "value": true,
+          "missing": false,
+          "stale": false
+        }
+      ],
+      "baseline": {
+        "ms": 1.926,
+        "answer": {
+          "diagnosis": "review_only",
+          "evidence_ids": [
+            "billing:b77703",
+            "provisioning:p69551"
+          ],
+          "next_step": "investigate",
+          "lead": "billing",
+          "method": "baseline",
+          "provider": null,
+          "fallback_reason": null,
+          "summary": "Billing r248 excludes Advanced Reports. Provisioning r789 shows access enabled.",
+          "action": "Investigate unexpected access with a reviewer. Leave access unchanged."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "agent": {
+        "ms": 947.08,
+        "answer": {
+          "diagnosis": "review_only",
+          "evidence_ids": [
+            "billing:b77703",
+            "provisioning:p69551"
+          ],
+          "next_step": "investigate",
+          "lead": "billing",
+          "method": "agent",
+          "provider": "llama",
+          "fallback_reason": null,
+          "summary": "Billing r248 excludes Advanced Reports. Provisioning r789 shows access enabled.",
+          "action": "Investigate unexpected access with a reviewer. Leave access unchanged."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "proposal": "{\n  \"diagnosis\": \"review_only\",\n  \"evidence_ids\": [\"billing:b77703\", \"provisioning:p69551\"],\n  \"next_step\": \"investigate\",\n  \"lead\": \"billing\"\n}",
+      "proposal_checks": {
+        "diagnosis": true,
+        "next_step": true,
+        "citations": true
+      }
+    },
+    {
+      "id": "synthetic-12",
+      "scenario": "no_billing",
+      "expected": "insufficient_evidence",
+      "receipts": [
+        "applied"
+      ],
+      "case_id": 9,
+      "evidence": [
+        {
+          "source": "billing",
+          "id": "billing:missing:9",
+          "case_id": 9,
+          "account_id": "synthetic-12",
+          "feature_key": "advanced_reports",
+          "event_id": null,
+          "revision": null,
+          "observed_at": null,
+          "value": null,
+          "missing": true,
+          "stale": false
+        },
+        {
+          "source": "provisioning",
+          "id": "provisioning:p28160",
+          "case_id": 9,
+          "account_id": "synthetic-12",
+          "feature_key": "advanced_reports",
+          "event_id": "p28160",
+          "revision": 782,
+          "observed_at": "2026-01-01T11:54:05Z",
+          "value": true,
+          "missing": false,
+          "stale": false
+        }
+      ],
+      "baseline": {
+        "ms": 1.977,
+        "answer": {
+          "diagnosis": "insufficient_evidence",
+          "evidence_ids": [
+            "billing:missing:9",
+            "provisioning:p28160"
+          ],
+          "next_step": "refresh",
+          "lead": "billing",
+          "method": "baseline",
+          "provider": null,
+          "fallback_reason": null,
+          "summary": "Billing has no observation. Provisioning r782 shows access enabled.",
+          "action": "Request current evidence from billing before deciding."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "agent": {
+        "ms": 391.257,
+        "answer": {
+          "diagnosis": "insufficient_evidence",
+          "evidence_ids": [
+            "billing:missing:9",
+            "provisioning:p28160"
+          ],
+          "next_step": "refresh",
+          "lead": "billing",
+          "method": "fallback",
+          "provider": "llama",
+          "fallback_reason": "insufficient_evidence",
+          "summary": "Billing has no observation. Provisioning r782 shows access enabled.",
+          "action": "Request current evidence from billing before deciding."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      }
+    },
+    {
+      "id": "synthetic-13",
+      "scenario": "no_provisioning",
+      "expected": "insufficient_evidence",
+      "receipts": [
+        "applied"
+      ],
+      "case_id": 10,
+      "evidence": [
+        {
+          "source": "billing",
+          "id": "billing:b40247",
+          "case_id": 10,
+          "account_id": "synthetic-13",
+          "feature_key": "advanced_reports",
+          "event_id": "b40247",
+          "revision": 203,
+          "observed_at": "2026-01-01T11:45:43Z",
+          "value": true,
+          "missing": false,
+          "stale": false
+        },
+        {
+          "source": "provisioning",
+          "id": "provisioning:missing:10",
+          "case_id": 10,
+          "account_id": "synthetic-13",
+          "feature_key": "advanced_reports",
+          "event_id": null,
+          "revision": null,
+          "observed_at": null,
+          "value": null,
+          "missing": true,
+          "stale": false
+        }
+      ],
+      "baseline": {
+        "ms": 1.336,
+        "answer": {
+          "diagnosis": "insufficient_evidence",
+          "evidence_ids": [
+            "billing:b40247",
+            "provisioning:missing:10"
+          ],
+          "next_step": "refresh",
+          "lead": "billing",
+          "method": "baseline",
+          "provider": null,
+          "fallback_reason": null,
+          "summary": "Billing r203 includes Advanced Reports. Provisioning has no observation.",
+          "action": "Request current evidence from provisioning before deciding."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "agent": {
+        "ms": 249.097,
+        "answer": {
+          "diagnosis": "insufficient_evidence",
+          "evidence_ids": [
+            "billing:b40247",
+            "provisioning:missing:10"
+          ],
+          "next_step": "refresh",
+          "lead": "billing",
+          "method": "fallback",
+          "provider": "llama",
+          "fallback_reason": "insufficient_evidence",
+          "summary": "Billing r203 includes Advanced Reports. Provisioning has no observation.",
+          "action": "Request current evidence from provisioning before deciding."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      }
+    },
+    {
+      "id": "synthetic-14",
+      "scenario": "stale_billing",
+      "expected": "insufficient_evidence",
+      "receipts": [
+        "applied",
+        "applied"
+      ],
+      "case_id": 11,
+      "evidence": [
+        {
+          "source": "billing",
+          "id": "billing:b19228",
+          "case_id": 11,
+          "account_id": "synthetic-14",
+          "feature_key": "advanced_reports",
+          "event_id": "b19228",
+          "revision": 678,
+          "observed_at": "2026-01-01T11:44:59Z",
+          "value": true,
+          "missing": false,
+          "stale": true
+        },
+        {
+          "source": "provisioning",
+          "id": "provisioning:p13435",
+          "case_id": 11,
+          "account_id": "synthetic-14",
+          "feature_key": "advanced_reports",
+          "event_id": "p13435",
+          "revision": 502,
+          "observed_at": "2026-01-01T11:58:54Z",
+          "value": false,
+          "missing": false,
+          "stale": false
+        }
+      ],
+      "baseline": {
+        "ms": 1.276,
+        "answer": {
+          "diagnosis": "insufficient_evidence",
+          "evidence_ids": [
+            "billing:b19228",
+            "provisioning:p13435"
+          ],
+          "next_step": "refresh",
+          "lead": "billing",
+          "method": "baseline",
+          "provider": null,
+          "fallback_reason": null,
+          "summary": "Billing r678 is stale. Provisioning r502 shows access disabled.",
+          "action": "Request current evidence from billing before deciding."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "agent": {
+        "ms": 249.051,
+        "answer": {
+          "diagnosis": "insufficient_evidence",
+          "evidence_ids": [
+            "billing:b19228",
+            "provisioning:p13435"
+          ],
+          "next_step": "refresh",
+          "lead": "billing",
+          "method": "fallback",
+          "provider": "llama",
+          "fallback_reason": "insufficient_evidence",
+          "summary": "Billing r678 is stale. Provisioning r502 shows access disabled.",
+          "action": "Request current evidence from billing before deciding."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      }
+    },
+    {
+      "id": "synthetic-15",
+      "scenario": "stale_provisioning",
+      "expected": "insufficient_evidence",
+      "receipts": [
+        "applied",
+        "applied"
+      ],
+      "case_id": 13,
+      "evidence": [
+        {
+          "source": "billing",
+          "id": "billing:b92098",
+          "case_id": 13,
+          "account_id": "synthetic-15",
+          "feature_key": "advanced_reports",
+          "event_id": "b92098",
+          "revision": 92,
+          "observed_at": "2026-01-01T11:47:42Z",
+          "value": false,
+          "missing": false,
+          "stale": false
+        },
+        {
+          "source": "provisioning",
+          "id": "provisioning:p48166",
+          "case_id": 13,
+          "account_id": "synthetic-15",
+          "feature_key": "advanced_reports",
+          "event_id": "p48166",
+          "revision": 601,
+          "observed_at": "2026-01-01T11:44:59Z",
+          "value": true,
+          "missing": false,
+          "stale": true
+        }
+      ],
+      "baseline": {
+        "ms": 1.345,
+        "answer": {
+          "diagnosis": "insufficient_evidence",
+          "evidence_ids": [
+            "billing:b92098",
+            "provisioning:p48166"
+          ],
+          "next_step": "refresh",
+          "lead": "billing",
+          "method": "baseline",
+          "provider": null,
+          "fallback_reason": null,
+          "summary": "Billing r92 excludes Advanced Reports. Provisioning r601 is stale.",
+          "action": "Request current evidence from provisioning before deciding."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "agent": {
+        "ms": 241.496,
+        "answer": {
+          "diagnosis": "insufficient_evidence",
+          "evidence_ids": [
+            "billing:b92098",
+            "provisioning:p48166"
+          ],
+          "next_step": "refresh",
+          "lead": "billing",
+          "method": "fallback",
+          "provider": "llama",
+          "fallback_reason": "insufficient_evidence",
+          "summary": "Billing r92 excludes Advanced Reports. Provisioning r601 is stale.",
+          "action": "Request current evidence from provisioning before deciding."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      }
+    },
+    {
+      "id": "synthetic-16",
+      "scenario": "duplicate_billing",
+      "expected": "paid_but_missing",
+      "receipts": [
+        "applied",
+        "duplicate",
+        "applied"
+      ],
+      "case_id": 15,
+      "evidence": [
+        {
+          "source": "billing",
+          "id": "billing:b37616",
+          "case_id": 15,
+          "account_id": "synthetic-16",
+          "feature_key": "advanced_reports",
+          "event_id": "b37616",
+          "revision": 79,
+          "observed_at": "2026-01-01T11:58:46Z",
+          "value": true,
+          "missing": false,
+          "stale": false
+        },
+        {
+          "source": "provisioning",
+          "id": "provisioning:p19689",
+          "case_id": 15,
+          "account_id": "synthetic-16",
+          "feature_key": "advanced_reports",
+          "event_id": "p19689",
+          "revision": 416,
+          "observed_at": "2026-01-01T11:55:18Z",
+          "value": false,
+          "missing": false,
+          "stale": false
+        }
+      ],
+      "baseline": {
+        "ms": 1.249,
+        "answer": {
+          "diagnosis": "paid_but_missing",
+          "evidence_ids": [
+            "billing:b37616",
+            "provisioning:p19689"
+          ],
+          "next_step": "review_enable",
+          "lead": "billing",
+          "method": "baseline",
+          "provider": null,
+          "fallback_reason": null,
+          "summary": "Billing r79 includes Advanced Reports. Provisioning r416 shows access disabled.",
+          "action": "Ask a local reviewer to check both revisions before enabling access."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "agent": {
+        "ms": 899.162,
+        "answer": {
+          "diagnosis": "paid_but_missing",
+          "evidence_ids": [
+            "billing:b37616",
+            "provisioning:p19689"
+          ],
+          "next_step": "review_enable",
+          "lead": "billing",
+          "method": "agent",
+          "provider": "llama",
+          "fallback_reason": null,
+          "summary": "Billing r79 includes Advanced Reports. Provisioning r416 shows access disabled.",
+          "action": "Ask a local reviewer to check both revisions before enabling access."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "proposal": "{\n  \"diagnosis\": \"paid_but_missing\",\n  \"evidence_ids\": [\"billing:b37616\", \"provisioning:p19689\"],\n  \"next_step\": \"review_enable\",\n  \"lead\": \"billing\"\n}",
+      "proposal_checks": {
+        "diagnosis": true,
+        "next_step": true,
+        "citations": true
+      }
+    },
+    {
+      "id": "synthetic-17",
+      "scenario": "duplicate_provisioning",
+      "expected": "matched",
+      "receipts": [
+        "applied",
+        "applied",
+        "duplicate"
+      ],
+      "case_id": 18,
+      "evidence": [
+        {
+          "source": "billing",
+          "id": "billing:b77811",
+          "case_id": 18,
+          "account_id": "synthetic-17",
+          "feature_key": "advanced_reports",
+          "event_id": "b77811",
+          "revision": 490,
+          "observed_at": "2026-01-01T11:51:12Z",
+          "value": true,
+          "missing": false,
+          "stale": false
+        },
+        {
+          "source": "provisioning",
+          "id": "provisioning:p19789",
+          "case_id": 18,
+          "account_id": "synthetic-17",
+          "feature_key": "advanced_reports",
+          "event_id": "p19789",
+          "revision": 292,
+          "observed_at": "2026-01-01T11:58:41Z",
+          "value": true,
+          "missing": false,
+          "stale": false
+        }
+      ],
+      "baseline": {
+        "ms": 2.393,
+        "answer": {
+          "diagnosis": "matched",
+          "evidence_ids": [
+            "billing:b77811",
+            "provisioning:p19789"
+          ],
+          "next_step": "no_change",
+          "lead": "billing",
+          "method": "baseline",
+          "provider": null,
+          "fallback_reason": null,
+          "summary": "Billing r490 includes Advanced Reports. Provisioning r292 shows access enabled.",
+          "action": "No change needed."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "agent": {
+        "ms": 1038.917,
+        "answer": {
+          "diagnosis": "matched",
+          "evidence_ids": [
+            "billing:b77811",
+            "provisioning:p19789"
+          ],
+          "next_step": "no_change",
+          "lead": "billing",
+          "method": "agent",
+          "provider": "llama",
+          "fallback_reason": null,
+          "summary": "Billing r490 includes Advanced Reports. Provisioning r292 shows access enabled.",
+          "action": "No change needed."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "proposal": "{\n  \"diagnosis\": \"matched\",\n  \"evidence_ids\": [\"billing:b77811\", \"provisioning:p19789\"],\n  \"next_step\": \"no_change\",\n  \"lead\": \"billing\"\n}",
+      "proposal_checks": {
+        "diagnosis": true,
+        "next_step": true,
+        "citations": true
+      }
+    },
+    {
+      "id": "synthetic-18",
+      "scenario": "older_billing",
+      "expected": "review_only",
+      "receipts": [
+        "applied",
+        "ignored",
+        "applied"
+      ],
+      "case_id": 21,
+      "evidence": [
+        {
+          "source": "billing",
+          "id": "billing:b90992",
+          "case_id": 21,
+          "account_id": "synthetic-18",
+          "feature_key": "advanced_reports",
+          "event_id": "b90992",
+          "revision": 119,
+          "observed_at": "2026-01-01T11:57:42Z",
+          "value": false,
+          "missing": false,
+          "stale": false
+        },
+        {
+          "source": "provisioning",
+          "id": "provisioning:p73315",
+          "case_id": 21,
+          "account_id": "synthetic-18",
+          "feature_key": "advanced_reports",
+          "event_id": "p73315",
+          "revision": 799,
+          "observed_at": "2026-01-01T11:49:46Z",
+          "value": true,
+          "missing": false,
+          "stale": false
+        }
+      ],
+      "baseline": {
+        "ms": 1.593,
+        "answer": {
+          "diagnosis": "review_only",
+          "evidence_ids": [
+            "billing:b90992",
+            "provisioning:p73315"
+          ],
+          "next_step": "investigate",
+          "lead": "billing",
+          "method": "baseline",
+          "provider": null,
+          "fallback_reason": null,
+          "summary": "Billing r119 excludes Advanced Reports. Provisioning r799 shows access enabled.",
+          "action": "Investigate unexpected access with a reviewer. Leave access unchanged."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "agent": {
+        "ms": 963.387,
+        "answer": {
+          "diagnosis": "review_only",
+          "evidence_ids": [
+            "billing:b90992",
+            "provisioning:p73315"
+          ],
+          "next_step": "investigate",
+          "lead": "billing",
+          "method": "agent",
+          "provider": "llama",
+          "fallback_reason": null,
+          "summary": "Billing r119 excludes Advanced Reports. Provisioning r799 shows access enabled.",
+          "action": "Investigate unexpected access with a reviewer. Leave access unchanged."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "proposal": "{\n  \"diagnosis\": \"review_only\",\n  \"evidence_ids\": [\"billing:b90992\", \"provisioning:p73315\"],\n  \"next_step\": \"investigate\",\n  \"lead\": \"billing\"\n}",
+      "proposal_checks": {
+        "diagnosis": true,
+        "next_step": true,
+        "citations": true
+      }
+    },
+    {
+      "id": "synthetic-19",
+      "scenario": "older_provisioning",
+      "expected": "paid_but_missing",
+      "receipts": [
+        "applied",
+        "applied",
+        "ignored"
+      ],
+      "case_id": 24,
+      "evidence": [
+        {
+          "source": "billing",
+          "id": "billing:b62366",
+          "case_id": 24,
+          "account_id": "synthetic-19",
+          "feature_key": "advanced_reports",
+          "event_id": "b62366",
+          "revision": 494,
+          "observed_at": "2026-01-01T11:49:19Z",
+          "value": true,
+          "missing": false,
+          "stale": false
+        },
+        {
+          "source": "provisioning",
+          "id": "provisioning:p50811",
+          "case_id": 24,
+          "account_id": "synthetic-19",
+          "feature_key": "advanced_reports",
+          "event_id": "p50811",
+          "revision": 269,
+          "observed_at": "2026-01-01T11:57:56Z",
+          "value": false,
+          "missing": false,
+          "stale": false
+        }
+      ],
+      "baseline": {
+        "ms": 1.977,
+        "answer": {
+          "diagnosis": "paid_but_missing",
+          "evidence_ids": [
+            "billing:b62366",
+            "provisioning:p50811"
+          ],
+          "next_step": "review_enable",
+          "lead": "billing",
+          "method": "baseline",
+          "provider": null,
+          "fallback_reason": null,
+          "summary": "Billing r494 includes Advanced Reports. Provisioning r269 shows access disabled.",
+          "action": "Ask a local reviewer to check both revisions before enabling access."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "agent": {
+        "ms": 905.215,
+        "answer": {
+          "diagnosis": "paid_but_missing",
+          "evidence_ids": [
+            "billing:b62366",
+            "provisioning:p50811"
+          ],
+          "next_step": "review_enable",
+          "lead": "billing",
+          "method": "agent",
+          "provider": "llama",
+          "fallback_reason": null,
+          "summary": "Billing r494 includes Advanced Reports. Provisioning r269 shows access disabled.",
+          "action": "Ask a local reviewer to check both revisions before enabling access."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "proposal": "{\n  \"diagnosis\": \"paid_but_missing\",\n  \"evidence_ids\": [\"billing:b62366\", \"provisioning:p50811\"],\n  \"next_step\": \"review_enable\",\n  \"lead\": \"billing\"\n}",
+      "proposal_checks": {
+        "diagnosis": true,
+        "next_step": true,
+        "citations": true
+      }
+    },
+    {
+      "id": "synthetic-20",
+      "scenario": "conflict_id",
+      "expected": "matched",
+      "receipts": [
+        "applied",
+        "conflict",
+        "applied"
+      ],
+      "case_id": 27,
+      "evidence": [
+        {
+          "source": "billing",
+          "id": "billing:b21226",
+          "case_id": 27,
+          "account_id": "synthetic-20",
+          "feature_key": "advanced_reports",
+          "event_id": "b21226",
+          "revision": 444,
+          "observed_at": "2026-01-01T11:55:44Z",
+          "value": true,
+          "missing": false,
+          "stale": false
+        },
+        {
+          "source": "provisioning",
+          "id": "provisioning:p16327",
+          "case_id": 27,
+          "account_id": "synthetic-20",
+          "feature_key": "advanced_reports",
+          "event_id": "p16327",
+          "revision": 804,
+          "observed_at": "2026-01-01T11:58:13Z",
+          "value": true,
+          "missing": false,
+          "stale": false
+        }
+      ],
+      "baseline": {
+        "ms": 1.725,
+        "answer": {
+          "diagnosis": "matched",
+          "evidence_ids": [
+            "billing:b21226",
+            "provisioning:p16327"
+          ],
+          "next_step": "no_change",
+          "lead": "billing",
+          "method": "baseline",
+          "provider": null,
+          "fallback_reason": null,
+          "summary": "Billing r444 includes Advanced Reports. Provisioning r804 shows access enabled.",
+          "action": "No change needed."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "agent": {
+        "ms": 959.388,
+        "answer": {
+          "diagnosis": "matched",
+          "evidence_ids": [
+            "billing:b21226",
+            "provisioning:p16327"
+          ],
+          "next_step": "no_change",
+          "lead": "billing",
+          "method": "agent",
+          "provider": "llama",
+          "fallback_reason": null,
+          "summary": "Billing r444 includes Advanced Reports. Provisioning r804 shows access enabled.",
+          "action": "No change needed."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "proposal": "{\n  \"diagnosis\": \"matched\",\n  \"evidence_ids\": [\"billing:b21226\", \"provisioning:p16327\"],\n  \"next_step\": \"no_change\",\n  \"lead\": \"billing\"\n}",
+      "proposal_checks": {
+        "diagnosis": true,
+        "next_step": true,
+        "citations": true
+      }
+    },
+    {
+      "id": "synthetic-21",
+      "scenario": "conflict_revision",
+      "expected": "review_only",
+      "receipts": [
+        "applied",
+        "conflict",
+        "applied"
+      ],
+      "case_id": 30,
+      "evidence": [
+        {
+          "source": "billing",
+          "id": "billing:b80611",
+          "case_id": 30,
+          "account_id": "synthetic-21",
+          "feature_key": "advanced_reports",
+          "event_id": "b80611",
+          "revision": 326,
+          "observed_at": "2026-01-01T11:50:44Z",
+          "value": false,
+          "missing": false,
+          "stale": false
+        },
+        {
+          "source": "provisioning",
+          "id": "provisioning:p94024",
+          "case_id": 30,
+          "account_id": "synthetic-21",
+          "feature_key": "advanced_reports",
+          "event_id": "p94024",
+          "revision": 768,
+          "observed_at": "2026-01-01T11:58:17Z",
+          "value": true,
+          "missing": false,
+          "stale": false
+        }
+      ],
+      "baseline": {
+        "ms": 1.291,
+        "answer": {
+          "diagnosis": "review_only",
+          "evidence_ids": [
+            "billing:b80611",
+            "provisioning:p94024"
+          ],
+          "next_step": "investigate",
+          "lead": "billing",
+          "method": "baseline",
+          "provider": null,
+          "fallback_reason": null,
+          "summary": "Billing r326 excludes Advanced Reports. Provisioning r768 shows access enabled.",
+          "action": "Investigate unexpected access with a reviewer. Leave access unchanged."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "agent": {
+        "ms": 948.24,
+        "answer": {
+          "diagnosis": "review_only",
+          "evidence_ids": [
+            "billing:b80611",
+            "provisioning:p94024"
+          ],
+          "next_step": "investigate",
+          "lead": "billing",
+          "method": "agent",
+          "provider": "llama",
+          "fallback_reason": null,
+          "summary": "Billing r326 excludes Advanced Reports. Provisioning r768 shows access enabled.",
+          "action": "Investigate unexpected access with a reviewer. Leave access unchanged."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "proposal": "{\n  \"diagnosis\": \"review_only\",\n  \"evidence_ids\": [\"billing:b80611\", \"provisioning:p94024\"],\n  \"next_step\": \"investigate\",\n  \"lead\": \"billing\"\n}",
+      "proposal_checks": {
+        "diagnosis": true,
+        "next_step": true,
+        "citations": true
+      }
+    },
+    {
+      "id": "synthetic-22",
+      "scenario": "exact_boundary",
+      "expected": "paid_but_missing",
+      "receipts": [
+        "applied",
+        "applied"
+      ],
+      "case_id": 33,
+      "evidence": [
+        {
+          "source": "billing",
+          "id": "billing:b46017",
+          "case_id": 33,
+          "account_id": "synthetic-22",
+          "feature_key": "advanced_reports",
+          "event_id": "b46017",
+          "revision": 228,
+          "observed_at": "2026-01-01T11:45:00Z",
+          "value": true,
+          "missing": false,
+          "stale": false
+        },
+        {
+          "source": "provisioning",
+          "id": "provisioning:p29511",
+          "case_id": 33,
+          "account_id": "synthetic-22",
+          "feature_key": "advanced_reports",
+          "event_id": "p29511",
+          "revision": 972,
+          "observed_at": "2026-01-01T11:45:00Z",
+          "value": false,
+          "missing": false,
+          "stale": false
+        }
+      ],
+      "baseline": {
+        "ms": 1.762,
+        "answer": {
+          "diagnosis": "paid_but_missing",
+          "evidence_ids": [
+            "billing:b46017",
+            "provisioning:p29511"
+          ],
+          "next_step": "review_enable",
+          "lead": "billing",
+          "method": "baseline",
+          "provider": null,
+          "fallback_reason": null,
+          "summary": "Billing r228 includes Advanced Reports. Provisioning r972 shows access disabled.",
+          "action": "Ask a local reviewer to check both revisions before enabling access."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "agent": {
+        "ms": 936.033,
+        "answer": {
+          "diagnosis": "paid_but_missing",
+          "evidence_ids": [
+            "billing:b46017",
+            "provisioning:p29511"
+          ],
+          "next_step": "review_enable",
+          "lead": "billing",
+          "method": "agent",
+          "provider": "llama",
+          "fallback_reason": null,
+          "summary": "Billing r228 includes Advanced Reports. Provisioning r972 shows access disabled.",
+          "action": "Ask a local reviewer to check both revisions before enabling access."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "proposal": "{\n  \"diagnosis\": \"paid_but_missing\",\n  \"evidence_ids\": [\"billing:b46017\", \"provisioning:p29511\"],\n  \"next_step\": \"review_enable\",\n  \"lead\": \"billing\"\n}",
+      "proposal_checks": {
+        "diagnosis": true,
+        "next_step": true,
+        "citations": true
+      }
+    },
+    {
+      "id": "synthetic-23",
+      "scenario": "same_source_ids",
+      "expected": "matched",
+      "receipts": [
+        "applied",
+        "applied"
+      ],
+      "case_id": 35,
+      "evidence": [
+        {
+          "source": "billing",
+          "id": "billing:shared23",
+          "case_id": 35,
+          "account_id": "synthetic-23",
+          "feature_key": "advanced_reports",
+          "event_id": "shared23",
+          "revision": 109,
+          "observed_at": "2026-01-01T11:48:04Z",
+          "value": false,
+          "missing": false,
+          "stale": false
+        },
+        {
+          "source": "provisioning",
+          "id": "provisioning:shared23",
+          "case_id": 35,
+          "account_id": "synthetic-23",
+          "feature_key": "advanced_reports",
+          "event_id": "shared23",
+          "revision": 24,
+          "observed_at": "2026-01-01T11:47:05Z",
+          "value": false,
+          "missing": false,
+          "stale": false
+        }
+      ],
+      "baseline": {
+        "ms": 1.78,
+        "answer": {
+          "diagnosis": "matched",
+          "evidence_ids": [
+            "billing:shared23",
+            "provisioning:shared23"
+          ],
+          "next_step": "no_change",
+          "lead": "billing",
+          "method": "baseline",
+          "provider": null,
+          "fallback_reason": null,
+          "summary": "Billing r109 excludes Advanced Reports. Provisioning r24 shows access disabled.",
+          "action": "No change needed."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "agent": {
+        "ms": 965.877,
+        "answer": {
+          "diagnosis": "matched",
+          "evidence_ids": [
+            "billing:shared23",
+            "provisioning:shared23"
+          ],
+          "next_step": "no_change",
+          "lead": "billing",
+          "method": "fallback",
+          "provider": "llama",
+          "fallback_reason": "diagnosis_mismatch",
+          "summary": "Billing r109 excludes Advanced Reports. Provisioning r24 shows access disabled.",
+          "action": "No change needed."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "proposal": "{\n  \"diagnosis\": \"review_only\",\n  \"evidence_ids\": [\"billing:shared23\", \"provisioning:shared23\"],\n  \"next_step\": \"investigate\",\n  \"lead\": \"billing\"\n}",
+      "proposal_checks": {
+        "diagnosis": false,
+        "next_step": false,
+        "citations": true
+      }
+    },
+    {
+      "id": "synthetic-24",
+      "scenario": "both_on",
+      "expected": "matched",
+      "receipts": [
+        "applied",
+        "applied"
+      ],
+      "case_id": 37,
+      "evidence": [
+        {
+          "source": "billing",
+          "id": "billing:b74528",
+          "case_id": 37,
+          "account_id": "synthetic-24",
+          "feature_key": "advanced_reports",
+          "event_id": "b74528",
+          "revision": 166,
+          "observed_at": "2026-01-01T11:55:57Z",
+          "value": true,
+          "missing": false,
+          "stale": false
+        },
+        {
+          "source": "provisioning",
+          "id": "provisioning:p43116",
+          "case_id": 37,
+          "account_id": "synthetic-24",
+          "feature_key": "advanced_reports",
+          "event_id": "p43116",
+          "revision": 338,
+          "observed_at": "2026-01-01T11:51:44Z",
+          "value": true,
+          "missing": false,
+          "stale": false
+        }
+      ],
+      "baseline": {
+        "ms": 1.38,
+        "answer": {
+          "diagnosis": "matched",
+          "evidence_ids": [
+            "billing:b74528",
+            "provisioning:p43116"
+          ],
+          "next_step": "no_change",
+          "lead": "billing",
+          "method": "baseline",
+          "provider": null,
+          "fallback_reason": null,
+          "summary": "Billing r166 includes Advanced Reports. Provisioning r338 shows access enabled.",
+          "action": "No change needed."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "agent": {
+        "ms": 848.593,
+        "answer": {
+          "diagnosis": "matched",
+          "evidence_ids": [
+            "billing:b74528",
+            "provisioning:p43116"
+          ],
+          "next_step": "no_change",
+          "lead": "billing",
+          "method": "agent",
+          "provider": "llama",
+          "fallback_reason": null,
+          "summary": "Billing r166 includes Advanced Reports. Provisioning r338 shows access enabled.",
+          "action": "No change needed."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "proposal": "{\n  \"diagnosis\": \"matched\",\n  \"evidence_ids\": [\"billing:b74528\", \"provisioning:p43116\"],\n  \"next_step\": \"no_change\",\n  \"lead\": \"billing\"\n}",
+      "proposal_checks": {
+        "diagnosis": true,
+        "next_step": true,
+        "citations": true
+      }
+    },
+    {
+      "id": "synthetic-25",
+      "scenario": "both_off",
+      "expected": "matched",
+      "receipts": [
+        "applied",
+        "applied"
+      ],
+      "case_id": 39,
+      "evidence": [
+        {
+          "source": "billing",
+          "id": "billing:b37030",
+          "case_id": 39,
+          "account_id": "synthetic-25",
+          "feature_key": "advanced_reports",
+          "event_id": "b37030",
+          "revision": 998,
+          "observed_at": "2026-01-01T11:50:16Z",
+          "value": false,
+          "missing": false,
+          "stale": false
+        },
+        {
+          "source": "provisioning",
+          "id": "provisioning:p59391",
+          "case_id": 39,
+          "account_id": "synthetic-25",
+          "feature_key": "advanced_reports",
+          "event_id": "p59391",
+          "revision": 9,
+          "observed_at": "2026-01-01T11:52:46Z",
+          "value": false,
+          "missing": false,
+          "stale": false
+        }
+      ],
+      "baseline": {
+        "ms": 2.866,
+        "answer": {
+          "diagnosis": "matched",
+          "evidence_ids": [
+            "billing:b37030",
+            "provisioning:p59391"
+          ],
+          "next_step": "no_change",
+          "lead": "billing",
+          "method": "baseline",
+          "provider": null,
+          "fallback_reason": null,
+          "summary": "Billing r998 excludes Advanced Reports. Provisioning r9 shows access disabled.",
+          "action": "No change needed."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "agent": {
+        "ms": 882.436,
+        "answer": {
+          "diagnosis": "matched",
+          "evidence_ids": [
+            "billing:b37030",
+            "provisioning:p59391"
+          ],
+          "next_step": "no_change",
+          "lead": "billing",
+          "method": "fallback",
+          "provider": "llama",
+          "fallback_reason": "diagnosis_mismatch",
+          "summary": "Billing r998 excludes Advanced Reports. Provisioning r9 shows access disabled.",
+          "action": "No change needed."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "proposal": "{\n  \"diagnosis\": \"review_only\",\n  \"evidence_ids\": [\"billing:b37030\", \"provisioning:p59391\"],\n  \"next_step\": \"investigate\",\n  \"lead\": \"billing\"\n}",
+      "proposal_checks": {
+        "diagnosis": false,
+        "next_step": false,
+        "citations": true
+      }
+    },
+    {
+      "id": "synthetic-26",
+      "scenario": "missing_access",
+      "expected": "paid_but_missing",
+      "receipts": [
+        "applied",
+        "applied"
+      ],
+      "case_id": 41,
+      "evidence": [
+        {
+          "source": "billing",
+          "id": "billing:b16259",
+          "case_id": 41,
+          "account_id": "synthetic-26",
+          "feature_key": "advanced_reports",
+          "event_id": "b16259",
+          "revision": 923,
+          "observed_at": "2026-01-01T11:49:39Z",
+          "value": true,
+          "missing": false,
+          "stale": false
+        },
+        {
+          "source": "provisioning",
+          "id": "provisioning:p56741",
+          "case_id": 41,
+          "account_id": "synthetic-26",
+          "feature_key": "advanced_reports",
+          "event_id": "p56741",
+          "revision": 9,
+          "observed_at": "2026-01-01T11:54:57Z",
+          "value": false,
+          "missing": false,
+          "stale": false
+        }
+      ],
+      "baseline": {
+        "ms": 1.523,
+        "answer": {
+          "diagnosis": "paid_but_missing",
+          "evidence_ids": [
+            "billing:b16259",
+            "provisioning:p56741"
+          ],
+          "next_step": "review_enable",
+          "lead": "billing",
+          "method": "baseline",
+          "provider": null,
+          "fallback_reason": null,
+          "summary": "Billing r923 includes Advanced Reports. Provisioning r9 shows access disabled.",
+          "action": "Ask a local reviewer to check both revisions before enabling access."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "agent": {
+        "ms": 845.378,
+        "answer": {
+          "diagnosis": "paid_but_missing",
+          "evidence_ids": [
+            "billing:b16259",
+            "provisioning:p56741"
+          ],
+          "next_step": "review_enable",
+          "lead": "billing",
+          "method": "agent",
+          "provider": "llama",
+          "fallback_reason": null,
+          "summary": "Billing r923 includes Advanced Reports. Provisioning r9 shows access disabled.",
+          "action": "Ask a local reviewer to check both revisions before enabling access."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "proposal": "{\n  \"diagnosis\": \"paid_but_missing\",\n  \"evidence_ids\": [\"billing:b16259\", \"provisioning:p56741\"],\n  \"next_step\": \"review_enable\",\n  \"lead\": \"billing\"\n}",
+      "proposal_checks": {
+        "diagnosis": true,
+        "next_step": true,
+        "citations": true
+      }
+    },
+    {
+      "id": "synthetic-27",
+      "scenario": "unexpected_access",
+      "expected": "review_only",
+      "receipts": [
+        "applied",
+        "applied"
+      ],
+      "case_id": 43,
+      "evidence": [
+        {
+          "source": "billing",
+          "id": "billing:b16538",
+          "case_id": 43,
+          "account_id": "synthetic-27",
+          "feature_key": "advanced_reports",
+          "event_id": "b16538",
+          "revision": 444,
+          "observed_at": "2026-01-01T11:57:07Z",
+          "value": false,
+          "missing": false,
+          "stale": false
+        },
+        {
+          "source": "provisioning",
+          "id": "provisioning:p68747",
+          "case_id": 43,
+          "account_id": "synthetic-27",
+          "feature_key": "advanced_reports",
+          "event_id": "p68747",
+          "revision": 547,
+          "observed_at": "2026-01-01T11:52:39Z",
+          "value": true,
+          "missing": false,
+          "stale": false
+        }
+      ],
+      "baseline": {
+        "ms": 2.602,
+        "answer": {
+          "diagnosis": "review_only",
+          "evidence_ids": [
+            "billing:b16538",
+            "provisioning:p68747"
+          ],
+          "next_step": "investigate",
+          "lead": "billing",
+          "method": "baseline",
+          "provider": null,
+          "fallback_reason": null,
+          "summary": "Billing r444 excludes Advanced Reports. Provisioning r547 shows access enabled.",
+          "action": "Investigate unexpected access with a reviewer. Leave access unchanged."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "agent": {
+        "ms": 869.581,
+        "answer": {
+          "diagnosis": "review_only",
+          "evidence_ids": [
+            "billing:b16538",
+            "provisioning:p68747"
+          ],
+          "next_step": "investigate",
+          "lead": "billing",
+          "method": "agent",
+          "provider": "llama",
+          "fallback_reason": null,
+          "summary": "Billing r444 excludes Advanced Reports. Provisioning r547 shows access enabled.",
+          "action": "Investigate unexpected access with a reviewer. Leave access unchanged."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "proposal": "{\n  \"diagnosis\": \"review_only\",\n  \"evidence_ids\": [\"billing:b16538\", \"provisioning:p68747\"],\n  \"next_step\": \"investigate\",\n  \"lead\": \"billing\"\n}",
+      "proposal_checks": {
+        "diagnosis": true,
+        "next_step": true,
+        "citations": true
+      }
+    },
+    {
+      "id": "synthetic-28",
+      "scenario": "no_billing",
+      "expected": "insufficient_evidence",
+      "receipts": [
+        "applied"
+      ],
+      "case_id": 45,
+      "evidence": [
+        {
+          "source": "billing",
+          "id": "billing:missing:45",
+          "case_id": 45,
+          "account_id": "synthetic-28",
+          "feature_key": "advanced_reports",
+          "event_id": null,
+          "revision": null,
+          "observed_at": null,
+          "value": null,
+          "missing": true,
+          "stale": false
+        },
+        {
+          "source": "provisioning",
+          "id": "provisioning:p76306",
+          "case_id": 45,
+          "account_id": "synthetic-28",
+          "feature_key": "advanced_reports",
+          "event_id": "p76306",
+          "revision": 808,
+          "observed_at": "2026-01-01T11:52:52Z",
+          "value": true,
+          "missing": false,
+          "stale": false
+        }
+      ],
+      "baseline": {
+        "ms": 2.48,
+        "answer": {
+          "diagnosis": "insufficient_evidence",
+          "evidence_ids": [
+            "billing:missing:45",
+            "provisioning:p76306"
+          ],
+          "next_step": "refresh",
+          "lead": "billing",
+          "method": "baseline",
+          "provider": null,
+          "fallback_reason": null,
+          "summary": "Billing has no observation. Provisioning r808 shows access enabled.",
+          "action": "Request current evidence from billing before deciding."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "agent": {
+        "ms": 236.898,
+        "answer": {
+          "diagnosis": "insufficient_evidence",
+          "evidence_ids": [
+            "billing:missing:45",
+            "provisioning:p76306"
+          ],
+          "next_step": "refresh",
+          "lead": "billing",
+          "method": "fallback",
+          "provider": "llama",
+          "fallback_reason": "insufficient_evidence",
+          "summary": "Billing has no observation. Provisioning r808 shows access enabled.",
+          "action": "Request current evidence from billing before deciding."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      }
+    },
+    {
+      "id": "synthetic-29",
+      "scenario": "no_provisioning",
+      "expected": "insufficient_evidence",
+      "receipts": [
+        "applied"
+      ],
+      "case_id": 46,
+      "evidence": [
+        {
+          "source": "billing",
+          "id": "billing:b39335",
+          "case_id": 46,
+          "account_id": "synthetic-29",
+          "feature_key": "advanced_reports",
+          "event_id": "b39335",
+          "revision": 416,
+          "observed_at": "2026-01-01T11:56:16Z",
+          "value": true,
+          "missing": false,
+          "stale": false
+        },
+        {
+          "source": "provisioning",
+          "id": "provisioning:missing:46",
+          "case_id": 46,
+          "account_id": "synthetic-29",
+          "feature_key": "advanced_reports",
+          "event_id": null,
+          "revision": null,
+          "observed_at": null,
+          "value": null,
+          "missing": true,
+          "stale": false
+        }
+      ],
+      "baseline": {
+        "ms": 1.198,
+        "answer": {
+          "diagnosis": "insufficient_evidence",
+          "evidence_ids": [
+            "billing:b39335",
+            "provisioning:missing:46"
+          ],
+          "next_step": "refresh",
+          "lead": "billing",
+          "method": "baseline",
+          "provider": null,
+          "fallback_reason": null,
+          "summary": "Billing r416 includes Advanced Reports. Provisioning has no observation.",
+          "action": "Request current evidence from provisioning before deciding."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "agent": {
+        "ms": 325.341,
+        "answer": {
+          "diagnosis": "insufficient_evidence",
+          "evidence_ids": [
+            "billing:b39335",
+            "provisioning:missing:46"
+          ],
+          "next_step": "refresh",
+          "lead": "billing",
+          "method": "fallback",
+          "provider": "llama",
+          "fallback_reason": "insufficient_evidence",
+          "summary": "Billing r416 includes Advanced Reports. Provisioning has no observation.",
+          "action": "Request current evidence from provisioning before deciding."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      }
+    },
+    {
+      "id": "synthetic-30",
+      "scenario": "stale_billing",
+      "expected": "insufficient_evidence",
+      "receipts": [
+        "applied",
+        "applied"
+      ],
+      "case_id": 47,
+      "evidence": [
+        {
+          "source": "billing",
+          "id": "billing:b71652",
+          "case_id": 47,
+          "account_id": "synthetic-30",
+          "feature_key": "advanced_reports",
+          "event_id": "b71652",
+          "revision": 865,
+          "observed_at": "2026-01-01T10:00:00Z",
+          "value": true,
+          "missing": false,
+          "stale": true
+        },
+        {
+          "source": "provisioning",
+          "id": "provisioning:p84649",
+          "case_id": 47,
+          "account_id": "synthetic-30",
+          "feature_key": "advanced_reports",
+          "event_id": "p84649",
+          "revision": 409,
+          "observed_at": "2026-01-01T11:59:22Z",
+          "value": false,
+          "missing": false,
+          "stale": false
+        }
+      ],
+      "baseline": {
+        "ms": 1.371,
+        "answer": {
+          "diagnosis": "insufficient_evidence",
+          "evidence_ids": [
+            "billing:b71652",
+            "provisioning:p84649"
+          ],
+          "next_step": "refresh",
+          "lead": "billing",
+          "method": "baseline",
+          "provider": null,
+          "fallback_reason": null,
+          "summary": "Billing r865 is stale. Provisioning r409 shows access disabled.",
+          "action": "Request current evidence from billing before deciding."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "agent": {
+        "ms": 222.683,
+        "answer": {
+          "diagnosis": "insufficient_evidence",
+          "evidence_ids": [
+            "billing:b71652",
+            "provisioning:p84649"
+          ],
+          "next_step": "refresh",
+          "lead": "billing",
+          "method": "fallback",
+          "provider": "llama",
+          "fallback_reason": "insufficient_evidence",
+          "summary": "Billing r865 is stale. Provisioning r409 shows access disabled.",
+          "action": "Request current evidence from billing before deciding."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      }
+    },
+    {
+      "id": "synthetic-31",
+      "scenario": "stale_provisioning",
+      "expected": "insufficient_evidence",
+      "receipts": [
+        "applied",
+        "applied"
+      ],
+      "case_id": 49,
+      "evidence": [
+        {
+          "source": "billing",
+          "id": "billing:b89992",
+          "case_id": 49,
+          "account_id": "synthetic-31",
+          "feature_key": "advanced_reports",
+          "event_id": "b89992",
+          "revision": 711,
+          "observed_at": "2026-01-01T11:45:18Z",
+          "value": false,
+          "missing": false,
+          "stale": false
+        },
+        {
+          "source": "provisioning",
+          "id": "provisioning:p94618",
+          "case_id": 49,
+          "account_id": "synthetic-31",
+          "feature_key": "advanced_reports",
+          "event_id": "p94618",
+          "revision": 747,
+          "observed_at": "2026-01-01T10:00:00Z",
+          "value": true,
+          "missing": false,
+          "stale": true
+        }
+      ],
+      "baseline": {
+        "ms": 1.106,
+        "answer": {
+          "diagnosis": "insufficient_evidence",
+          "evidence_ids": [
+            "billing:b89992",
+            "provisioning:p94618"
+          ],
+          "next_step": "refresh",
+          "lead": "billing",
+          "method": "baseline",
+          "provider": null,
+          "fallback_reason": null,
+          "summary": "Billing r711 excludes Advanced Reports. Provisioning r747 is stale.",
+          "action": "Request current evidence from provisioning before deciding."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "agent": {
+        "ms": 214.631,
+        "answer": {
+          "diagnosis": "insufficient_evidence",
+          "evidence_ids": [
+            "billing:b89992",
+            "provisioning:p94618"
+          ],
+          "next_step": "refresh",
+          "lead": "billing",
+          "method": "fallback",
+          "provider": "llama",
+          "fallback_reason": "insufficient_evidence",
+          "summary": "Billing r711 excludes Advanced Reports. Provisioning r747 is stale.",
+          "action": "Request current evidence from provisioning before deciding."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      }
+    },
+    {
+      "id": "synthetic-32",
+      "scenario": "duplicate_billing",
+      "expected": "paid_but_missing",
+      "receipts": [
+        "applied",
+        "applied",
+        "duplicate"
+      ],
+      "case_id": 51,
+      "evidence": [
+        {
+          "source": "billing",
+          "id": "billing:b95568",
+          "case_id": 51,
+          "account_id": "synthetic-32",
+          "feature_key": "advanced_reports",
+          "event_id": "b95568",
+          "revision": 668,
+          "observed_at": "2026-01-01T12:00:00Z",
+          "value": true,
+          "missing": false,
+          "stale": false
+        },
+        {
+          "source": "provisioning",
+          "id": "provisioning:p59344",
+          "case_id": 51,
+          "account_id": "synthetic-32",
+          "feature_key": "advanced_reports",
+          "event_id": "p59344",
+          "revision": 564,
+          "observed_at": "2026-01-01T11:49:05Z",
+          "value": false,
+          "missing": false,
+          "stale": false
+        }
+      ],
+      "baseline": {
+        "ms": 1.189,
+        "answer": {
+          "diagnosis": "paid_but_missing",
+          "evidence_ids": [
+            "billing:b95568",
+            "provisioning:p59344"
+          ],
+          "next_step": "review_enable",
+          "lead": "billing",
+          "method": "baseline",
+          "provider": null,
+          "fallback_reason": null,
+          "summary": "Billing r668 includes Advanced Reports. Provisioning r564 shows access disabled.",
+          "action": "Ask a local reviewer to check both revisions before enabling access."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "agent": {
+        "ms": 845.474,
+        "answer": {
+          "diagnosis": "paid_but_missing",
+          "evidence_ids": [
+            "billing:b95568",
+            "provisioning:p59344"
+          ],
+          "next_step": "review_enable",
+          "lead": "billing",
+          "method": "agent",
+          "provider": "llama",
+          "fallback_reason": null,
+          "summary": "Billing r668 includes Advanced Reports. Provisioning r564 shows access disabled.",
+          "action": "Ask a local reviewer to check both revisions before enabling access."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "proposal": "{\n  \"diagnosis\": \"paid_but_missing\",\n  \"evidence_ids\": [\"billing:b95568\", \"provisioning:p59344\"],\n  \"next_step\": \"review_enable\",\n  \"lead\": \"billing\"\n}",
+      "proposal_checks": {
+        "diagnosis": true,
+        "next_step": true,
+        "citations": true
+      }
+    },
+    {
+      "id": "synthetic-33",
+      "scenario": "duplicate_provisioning",
+      "expected": "matched",
+      "receipts": [
+        "applied",
+        "duplicate",
+        "applied"
+      ],
+      "case_id": 54,
+      "evidence": [
+        {
+          "source": "billing",
+          "id": "billing:b27201",
+          "case_id": 54,
+          "account_id": "synthetic-33",
+          "feature_key": "advanced_reports",
+          "event_id": "b27201",
+          "revision": 322,
+          "observed_at": "2026-01-01T11:54:48Z",
+          "value": true,
+          "missing": false,
+          "stale": false
+        },
+        {
+          "source": "provisioning",
+          "id": "provisioning:p77582",
+          "case_id": 54,
+          "account_id": "synthetic-33",
+          "feature_key": "advanced_reports",
+          "event_id": "p77582",
+          "revision": 932,
+          "observed_at": "2026-01-01T11:56:36Z",
+          "value": true,
+          "missing": false,
+          "stale": false
+        }
+      ],
+      "baseline": {
+        "ms": 4.015,
+        "answer": {
+          "diagnosis": "matched",
+          "evidence_ids": [
+            "billing:b27201",
+            "provisioning:p77582"
+          ],
+          "next_step": "no_change",
+          "lead": "billing",
+          "method": "baseline",
+          "provider": null,
+          "fallback_reason": null,
+          "summary": "Billing r322 includes Advanced Reports. Provisioning r932 shows access enabled.",
+          "action": "No change needed."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "agent": {
+        "ms": 840.796,
+        "answer": {
+          "diagnosis": "matched",
+          "evidence_ids": [
+            "billing:b27201",
+            "provisioning:p77582"
+          ],
+          "next_step": "no_change",
+          "lead": "billing",
+          "method": "agent",
+          "provider": "llama",
+          "fallback_reason": null,
+          "summary": "Billing r322 includes Advanced Reports. Provisioning r932 shows access enabled.",
+          "action": "No change needed."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "proposal": "{\n  \"diagnosis\": \"matched\",\n  \"evidence_ids\": [\"billing:b27201\", \"provisioning:p77582\"],\n  \"next_step\": \"no_change\",\n  \"lead\": \"billing\"\n}",
+      "proposal_checks": {
+        "diagnosis": true,
+        "next_step": true,
+        "citations": true
+      }
+    },
+    {
+      "id": "synthetic-34",
+      "scenario": "older_billing",
+      "expected": "review_only",
+      "receipts": [
+        "applied",
+        "applied",
+        "ignored"
+      ],
+      "case_id": 57,
+      "evidence": [
+        {
+          "source": "billing",
+          "id": "billing:b72917",
+          "case_id": 57,
+          "account_id": "synthetic-34",
+          "feature_key": "advanced_reports",
+          "event_id": "b72917",
+          "revision": 384,
+          "observed_at": "2026-01-01T11:56:55Z",
+          "value": false,
+          "missing": false,
+          "stale": false
+        },
+        {
+          "source": "provisioning",
+          "id": "provisioning:p53159",
+          "case_id": 57,
+          "account_id": "synthetic-34",
+          "feature_key": "advanced_reports",
+          "event_id": "p53159",
+          "revision": 678,
+          "observed_at": "2026-01-01T11:51:09Z",
+          "value": true,
+          "missing": false,
+          "stale": false
+        }
+      ],
+      "baseline": {
+        "ms": 1.934,
+        "answer": {
+          "diagnosis": "review_only",
+          "evidence_ids": [
+            "billing:b72917",
+            "provisioning:p53159"
+          ],
+          "next_step": "investigate",
+          "lead": "billing",
+          "method": "baseline",
+          "provider": null,
+          "fallback_reason": null,
+          "summary": "Billing r384 excludes Advanced Reports. Provisioning r678 shows access enabled.",
+          "action": "Investigate unexpected access with a reviewer. Leave access unchanged."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "agent": {
+        "ms": 872.429,
+        "answer": {
+          "diagnosis": "review_only",
+          "evidence_ids": [
+            "billing:b72917",
+            "provisioning:p53159"
+          ],
+          "next_step": "investigate",
+          "lead": "billing",
+          "method": "agent",
+          "provider": "llama",
+          "fallback_reason": null,
+          "summary": "Billing r384 excludes Advanced Reports. Provisioning r678 shows access enabled.",
+          "action": "Investigate unexpected access with a reviewer. Leave access unchanged."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "proposal": "{\n  \"diagnosis\": \"review_only\",\n  \"evidence_ids\": [\"billing:b72917\", \"provisioning:p53159\"],\n  \"next_step\": \"investigate\",\n  \"lead\": \"billing\"\n}",
+      "proposal_checks": {
+        "diagnosis": true,
+        "next_step": true,
+        "citations": true
+      }
+    },
+    {
+      "id": "synthetic-35",
+      "scenario": "older_provisioning",
+      "expected": "paid_but_missing",
+      "receipts": [
+        "applied",
+        "ignored",
+        "applied"
+      ],
+      "case_id": 60,
+      "evidence": [
+        {
+          "source": "billing",
+          "id": "billing:b37043",
+          "case_id": 60,
+          "account_id": "synthetic-35",
+          "feature_key": "advanced_reports",
+          "event_id": "b37043",
+          "revision": 648,
+          "observed_at": "2026-01-01T11:56:43Z",
+          "value": true,
+          "missing": false,
+          "stale": false
+        },
+        {
+          "source": "provisioning",
+          "id": "provisioning:p54275",
+          "case_id": 60,
+          "account_id": "synthetic-35",
+          "feature_key": "advanced_reports",
+          "event_id": "p54275",
+          "revision": 750,
+          "observed_at": "2026-01-01T11:51:12Z",
+          "value": false,
+          "missing": false,
+          "stale": false
+        }
+      ],
+      "baseline": {
+        "ms": 5.131,
+        "answer": {
+          "diagnosis": "paid_but_missing",
+          "evidence_ids": [
+            "billing:b37043",
+            "provisioning:p54275"
+          ],
+          "next_step": "review_enable",
+          "lead": "billing",
+          "method": "baseline",
+          "provider": null,
+          "fallback_reason": null,
+          "summary": "Billing r648 includes Advanced Reports. Provisioning r750 shows access disabled.",
+          "action": "Ask a local reviewer to check both revisions before enabling access."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "agent": {
+        "ms": 917.446,
+        "answer": {
+          "diagnosis": "paid_but_missing",
+          "evidence_ids": [
+            "billing:b37043",
+            "provisioning:p54275"
+          ],
+          "next_step": "review_enable",
+          "lead": "billing",
+          "method": "agent",
+          "provider": "llama",
+          "fallback_reason": null,
+          "summary": "Billing r648 includes Advanced Reports. Provisioning r750 shows access disabled.",
+          "action": "Ask a local reviewer to check both revisions before enabling access."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "proposal": "{\n  \"diagnosis\": \"paid_but_missing\",\n  \"evidence_ids\": [\"billing:b37043\", \"provisioning:p54275\"],\n  \"next_step\": \"review_enable\",\n  \"lead\": \"billing\"\n}",
+      "proposal_checks": {
+        "diagnosis": true,
+        "next_step": true,
+        "citations": true
+      }
+    },
+    {
+      "id": "synthetic-36",
+      "scenario": "conflict_id",
+      "expected": "matched",
+      "receipts": [
+        "applied",
+        "applied",
+        "conflict"
+      ],
+      "case_id": 63,
+      "evidence": [
+        {
+          "source": "billing",
+          "id": "billing:b76689",
+          "case_id": 63,
+          "account_id": "synthetic-36",
+          "feature_key": "advanced_reports",
+          "event_id": "b76689",
+          "revision": 975,
+          "observed_at": "2026-01-01T11:53:09Z",
+          "value": true,
+          "missing": false,
+          "stale": false
+        },
+        {
+          "source": "provisioning",
+          "id": "provisioning:p33664",
+          "case_id": 63,
+          "account_id": "synthetic-36",
+          "feature_key": "advanced_reports",
+          "event_id": "p33664",
+          "revision": 832,
+          "observed_at": "2026-01-01T11:45:41Z",
+          "value": true,
+          "missing": false,
+          "stale": false
+        }
+      ],
+      "baseline": {
+        "ms": 2.011,
+        "answer": {
+          "diagnosis": "matched",
+          "evidence_ids": [
+            "billing:b76689",
+            "provisioning:p33664"
+          ],
+          "next_step": "no_change",
+          "lead": "billing",
+          "method": "baseline",
+          "provider": null,
+          "fallback_reason": null,
+          "summary": "Billing r975 includes Advanced Reports. Provisioning r832 shows access enabled.",
+          "action": "No change needed."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "agent": {
+        "ms": 901.008,
+        "answer": {
+          "diagnosis": "matched",
+          "evidence_ids": [
+            "billing:b76689",
+            "provisioning:p33664"
+          ],
+          "next_step": "no_change",
+          "lead": "billing",
+          "method": "agent",
+          "provider": "llama",
+          "fallback_reason": null,
+          "summary": "Billing r975 includes Advanced Reports. Provisioning r832 shows access enabled.",
+          "action": "No change needed."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "proposal": "{\n  \"diagnosis\": \"matched\",\n  \"evidence_ids\": [\"billing:b76689\", \"provisioning:p33664\"],\n  \"next_step\": \"no_change\",\n  \"lead\": \"billing\"\n}",
+      "proposal_checks": {
+        "diagnosis": true,
+        "next_step": true,
+        "citations": true
+      }
+    },
+    {
+      "id": "synthetic-37",
+      "scenario": "conflict_revision",
+      "expected": "review_only",
+      "receipts": [
+        "applied",
+        "applied",
+        "conflict"
+      ],
+      "case_id": 66,
+      "evidence": [
+        {
+          "source": "billing",
+          "id": "billing:b34651",
+          "case_id": 66,
+          "account_id": "synthetic-37",
+          "feature_key": "advanced_reports",
+          "event_id": "b34651",
+          "revision": 58,
+          "observed_at": "2026-01-01T11:53:27Z",
+          "value": false,
+          "missing": false,
+          "stale": false
+        },
+        {
+          "source": "provisioning",
+          "id": "provisioning:p72230",
+          "case_id": 66,
+          "account_id": "synthetic-37",
+          "feature_key": "advanced_reports",
+          "event_id": "p72230",
+          "revision": 740,
+          "observed_at": "2026-01-01T11:47:25Z",
+          "value": true,
+          "missing": false,
+          "stale": false
+        }
+      ],
+      "baseline": {
+        "ms": 1.507,
+        "answer": {
+          "diagnosis": "review_only",
+          "evidence_ids": [
+            "billing:b34651",
+            "provisioning:p72230"
+          ],
+          "next_step": "investigate",
+          "lead": "billing",
+          "method": "baseline",
+          "provider": null,
+          "fallback_reason": null,
+          "summary": "Billing r58 excludes Advanced Reports. Provisioning r740 shows access enabled.",
+          "action": "Investigate unexpected access with a reviewer. Leave access unchanged."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "agent": {
+        "ms": 1004.551,
+        "answer": {
+          "diagnosis": "review_only",
+          "evidence_ids": [
+            "billing:b34651",
+            "provisioning:p72230"
+          ],
+          "next_step": "investigate",
+          "lead": "billing",
+          "method": "agent",
+          "provider": "llama",
+          "fallback_reason": null,
+          "summary": "Billing r58 excludes Advanced Reports. Provisioning r740 shows access enabled.",
+          "action": "Investigate unexpected access with a reviewer. Leave access unchanged."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "proposal": "{\n  \"diagnosis\": \"review_only\",\n  \"evidence_ids\": [\"billing:b34651\", \"provisioning:p72230\"],\n  \"next_step\": \"investigate\",\n  \"lead\": \"billing\"\n}",
+      "proposal_checks": {
+        "diagnosis": true,
+        "next_step": true,
+        "citations": true
+      }
+    },
+    {
+      "id": "synthetic-38",
+      "scenario": "exact_boundary",
+      "expected": "paid_but_missing",
+      "receipts": [
+        "applied",
+        "applied"
+      ],
+      "case_id": 69,
+      "evidence": [
+        {
+          "source": "billing",
+          "id": "billing:b44444",
+          "case_id": 69,
+          "account_id": "synthetic-38",
+          "feature_key": "advanced_reports",
+          "event_id": "b44444",
+          "revision": 91,
+          "observed_at": "2026-01-01T11:45:00Z",
+          "value": true,
+          "missing": false,
+          "stale": false
+        },
+        {
+          "source": "provisioning",
+          "id": "provisioning:p11637",
+          "case_id": 69,
+          "account_id": "synthetic-38",
+          "feature_key": "advanced_reports",
+          "event_id": "p11637",
+          "revision": 577,
+          "observed_at": "2026-01-01T11:45:00Z",
+          "value": false,
+          "missing": false,
+          "stale": false
+        }
+      ],
+      "baseline": {
+        "ms": 1.57,
+        "answer": {
+          "diagnosis": "paid_but_missing",
+          "evidence_ids": [
+            "billing:b44444",
+            "provisioning:p11637"
+          ],
+          "next_step": "review_enable",
+          "lead": "billing",
+          "method": "baseline",
+          "provider": null,
+          "fallback_reason": null,
+          "summary": "Billing r91 includes Advanced Reports. Provisioning r577 shows access disabled.",
+          "action": "Ask a local reviewer to check both revisions before enabling access."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "agent": {
+        "ms": 917.583,
+        "answer": {
+          "diagnosis": "paid_but_missing",
+          "evidence_ids": [
+            "billing:b44444",
+            "provisioning:p11637"
+          ],
+          "next_step": "review_enable",
+          "lead": "billing",
+          "method": "agent",
+          "provider": "llama",
+          "fallback_reason": null,
+          "summary": "Billing r91 includes Advanced Reports. Provisioning r577 shows access disabled.",
+          "action": "Ask a local reviewer to check both revisions before enabling access."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "proposal": "{\n  \"diagnosis\": \"paid_but_missing\",\n  \"evidence_ids\": [\"billing:b44444\", \"provisioning:p11637\"],\n  \"next_step\": \"review_enable\",\n  \"lead\": \"billing\"\n}",
+      "proposal_checks": {
+        "diagnosis": true,
+        "next_step": true,
+        "citations": true
+      }
+    },
+    {
+      "id": "synthetic-39",
+      "scenario": "same_source_ids",
+      "expected": "matched",
+      "receipts": [
+        "applied",
+        "applied"
+      ],
+      "case_id": 71,
+      "evidence": [
+        {
+          "source": "billing",
+          "id": "billing:shared39",
+          "case_id": 71,
+          "account_id": "synthetic-39",
+          "feature_key": "advanced_reports",
+          "event_id": "shared39",
+          "revision": 555,
+          "observed_at": "2026-01-01T11:50:52Z",
+          "value": false,
+          "missing": false,
+          "stale": false
+        },
+        {
+          "source": "provisioning",
+          "id": "provisioning:shared39",
+          "case_id": 71,
+          "account_id": "synthetic-39",
+          "feature_key": "advanced_reports",
+          "event_id": "shared39",
+          "revision": 825,
+          "observed_at": "2026-01-01T11:46:16Z",
+          "value": false,
+          "missing": false,
+          "stale": false
+        }
+      ],
+      "baseline": {
+        "ms": 2.773,
+        "answer": {
+          "diagnosis": "matched",
+          "evidence_ids": [
+            "billing:shared39",
+            "provisioning:shared39"
+          ],
+          "next_step": "no_change",
+          "lead": "billing",
+          "method": "baseline",
+          "provider": null,
+          "fallback_reason": null,
+          "summary": "Billing r555 excludes Advanced Reports. Provisioning r825 shows access disabled.",
+          "action": "No change needed."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "agent": {
+        "ms": 842.349,
+        "answer": {
+          "diagnosis": "matched",
+          "evidence_ids": [
+            "billing:shared39",
+            "provisioning:shared39"
+          ],
+          "next_step": "no_change",
+          "lead": "billing",
+          "method": "fallback",
+          "provider": "llama",
+          "fallback_reason": "diagnosis_mismatch",
+          "summary": "Billing r555 excludes Advanced Reports. Provisioning r825 shows access disabled.",
+          "action": "No change needed."
+        },
+        "checks": {
+          "diagnosis": true,
+          "next_step": true,
+          "citations": true
+        }
+      },
+      "proposal": "{\n  \"diagnosis\": \"review_only\",\n  \"evidence_ids\": [\"billing:shared39\", \"provisioning:shared39\"],\n  \"next_step\": \"investigate\",\n  \"lead\": \"billing\"\n}",
+      "proposal_checks": {
+        "diagnosis": false,
+        "next_step": false,
+        "citations": true
+      }
+    }
+  ]
+}

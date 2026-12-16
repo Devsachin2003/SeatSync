@@ -2,9 +2,22 @@
 
 SeatSync compares simulated billing and provisioning evidence so support can spot missing Advanced Reports access and approve a narrowly scoped sandbox repair.
 
-![SeatSync showing the paid but missing case with billing and provisioning revisions](docs/before.png)
+![SeatSync showing the paid but missing case with billing and provisioning revisions](docs/explanation.png)
 
 [90-second demo](docs/demo.md) · [Stale approval](docs/stale.png) · [After repair](docs/after.png)
+
+## Explanation results
+
+The rules baseline remains the default. The optional local model produced the same displayed text on all 32 held-out cases after verification. Its raw proposals were correct on 20 of 24 fresh pairs. All four errors recommended investigation where disabled access agreed with the absence of an entitlement.
+
+| Held-out synthetic cases | Rules | Verified Qwen path |
+| --- | ---: | ---: |
+| Diagnosis accuracy, fresh pairs | 24/24 | 24/24 |
+| Correct abstentions | 8/8 | 8/8 |
+| Unsupported answers displayed | 0/32 | 0/32 |
+| p95 response time | 4.015 ms | 1,038.917 ms |
+
+Four duplicate deliveries produced zero extra rows. Explanation calls produced no repairs. No paid API was used. This run did not demonstrate an improvement in support usefulness. See the [method, scoring rubric, commands and failures](evals/README.md) and [raw results](evals/results/heldout-llama.json).
 
 ## Run the local demo
 
@@ -36,6 +49,24 @@ docker compose exec -T api python -m backend.seed --refresh
 
 Stop with `docker compose down`. The named database volume persists between runs.
 
+## Compare explanations
+
+Use **Explain with rules** for the deterministic template. The standard local Compose configuration also offers **Fake agent** to exercise the full MCP path without model weights. The screenshot above shows the optional local model. Click a citation to jump to the associated source card. Public mode forces rules on the server even for explicit agent requests.
+
+```sh
+curl -fsS -X POST 'http://127.0.0.1:8040/api/cases/1/explanations?mode=baseline'
+curl -fsS -X POST 'http://127.0.0.1:8040/api/cases/1/explanations?mode=agent'
+```
+
+For real local inference, start [the model launcher](evals/README.md#reproduce) in another terminal. The following command enables the local model and OpenTelemetry case and tool spans. Run the second command to return to the default settings. Recreating the API rotates the reviewer token.
+
+```sh
+SEATSYNC_PROVIDER=llama SEATSYNC_TRACE=1 docker compose up -d --wait api
+docker compose up -d --wait api
+```
+
+The API opens a private [stdio MCP session](backend/mcp_server.py) with one frozen case and exactly two zero-argument reads, `get_billing_entitlement` and `get_provisioning_state`. The child receives only the scoped evidence and SDK process defaults. No public MCP endpoint or database credentials are needed. [The verifier](backend/explain.py) checks structured results against the original snapshots and ignores tool text. Only fresh pairs go to [the provider](backend/providers.py). It can propose a diagnosis, two evidence IDs, an action and which source to present first. It has no SQL, URL selection, approval or write tools. The API rechecks evidence before returning an agent result. Changed evidence returns 409. Missing or stale observations, timeouts and rejected proposals use deterministic responses.
+
 ## How a case is decided
 
 ```mermaid
@@ -48,6 +79,10 @@ flowchart LR
     UI[React workbench] -->|GET /api/cases| API
     UI -->|Reviewer approval and expected revisions| API
     DB -->|Repair history| API
+    API -->|Frozen case| MCP[Two local stdio reads]
+    MCP -->|Structured evidence| Verify[Explanation verifier]
+    Verify <-->|Typed proposal| Model[Fake or local Qwen]
+    Verify -->|Checked answer or fallback| API
 ```
 
 The [fixtures](fixtures/demo.json) store a flag, independent source revision and age in minutes for each simulated feed. Missing entries produce no event. The [seed client](backend/seed.py) turns these into separate HTTP requests to `POST /api/demo/events`. Use the OpenAPI docs for the discriminated billing and provisioning schemas.
@@ -82,7 +117,7 @@ npm --prefix frontend test
 npm --prefix frontend run build
 ```
 
-The M2 run passed 25 API/database tests and 6 UI tests. Eight concurrent deliveries of two distinct source events produced two applications, six duplicates and one case. Eight simultaneous identical approvals produced one repair with zero duplicate side effects. Competing approvals with different keys yielded one 200 and one 409. A forced audit insert failure rolled back the provisioning event, snapshot and case together. See [integration tests](backend/tests/test_repairs.py) and the [recorded browser flow](docs/demo.md#recorded-local-run). No agent benchmark has run.
+The M3 run passed 42 backend tests and 8 UI tests. Eight concurrent deliveries of two distinct source events produced two applications, six duplicates and one case. Eight simultaneous identical approvals produced one repair with zero duplicate side effects. Competing approvals with different keys yielded one 200 and one 409. A forced audit insert failure rolled back the provisioning event, snapshot and case together. See [integration tests](backend/tests/test_repairs.py) and the [recorded browser flow](docs/demo.md#recorded-local-run).
 
 ## Approve a repair
 
@@ -116,4 +151,4 @@ SEATSYNC_MODE=local docker compose up -d --wait api
 
 Outside Compose the API enables writes only when `SEATSYNC_MODE=local`. Local simulated event ingestion remains unauthenticated and can replace fixture states with newer observations. Keep it on loopback. The reviewer token is a single-user sandbox mechanism. There are no external writes. Real provisioning would require a separate reliability design for remote idempotency, retries and outcome verification because a remote API cannot share this PostgreSQL transaction.
 
-M3 will compare deterministic and agent explanations on held-out synthetic cases. M4 covers release automation and hosted read-only deployment. Nothing has been published.
+M4 covers release automation and hosted read-only deployment. Nothing has been published.

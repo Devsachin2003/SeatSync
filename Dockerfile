@@ -17,6 +17,7 @@ COPY backend backend
 
 FROM base AS tests
 RUN pip install --no-cache-dir -r backend/requirements-dev.lock
+COPY evals evals
 CMD ["python", "-m", "pytest", "-q"]
 
 FROM base AS app
