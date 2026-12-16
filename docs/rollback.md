@@ -4,7 +4,7 @@ Use this procedure if startup fails, readiness fails, the queue differs from the
 
 ## Before a change
 
-Record the last verified registry digest, Git revision, release configuration, image pull permissions, database identity and schema revision. Keep the previous image available. The M4 snapshot uses Alembic revision 0002. Record the previous release's required migration head before moving forward.
+Record the last verified Git revision, Render deployment ID, release configuration, database identity and schema revision. For a registry deployment, also record the digest and image pull permissions. Keep the previous image available. The M4 snapshot uses Alembic revision 0002. Record the previous release's required migration head before moving forward.
 
 For a hosted database, use a verified managed recovery point or take a logical backup from an approved operator connection. The following commands assume PostgreSQL client tools compatible with the server and private libpq connection settings. Set `PGHOST`, `PGPORT`, `PGUSER`, `PGDATABASE`, TLS options and a protected password file outside Git.
 
@@ -29,9 +29,9 @@ Keep the dump outside the project in protected storage. Verify restoration into 
 
    Run the tag command only while the local image is verified. Never overwrite a known-good tag with a failing candidate.
 
-2. For an approved hosted rollback, select the last successful digest-backed deployment in **Render → Events → Rollback**. Confirm that the registry still serves that digest. Alternatively set the previous immutable image reference and deploy it. Restore the previous internal reader URL, port, health check and public settings. [Render's rollback behavior](https://render.com/docs/rollbacks) can reuse old settings only for that rollback. Verify the persistent settings before the next deploy. A service rollback does not restore PostgreSQL.
+2. For an approved hosted rollback, select the last verified deployment in **Render → Events → Rollback**. Check its commit or registry digest. If it is unavailable, redeploy the known-good [Git commit](https://render.com/docs/deploys#deploying-a-specific-commit) or immutable image reference. Restore the previous internal reader URL, port, health check and public settings. [Render's rollback behavior](https://render.com/docs/rollbacks) can reuse old settings only for that rollback. Verify the persistent settings before the next deploy. A service rollback does not restore PostgreSQL.
 
-3. Run `python3 scripts/verify-public.py "$DEMO_URL"` and repeat the browser checks from [deployment](deployment.md). Confirm the active digest and correct database. Record outcomes and the recovery time.
+3. Run `python3 scripts/verify-public.py "$DEMO_URL"` and repeat the browser checks from [deployment](deployment.md). Confirm the active commit or digest and correct database. Record outcomes and the recovery time.
 
 ## Database or migration failure
 

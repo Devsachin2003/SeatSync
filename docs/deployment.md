@@ -24,19 +24,22 @@ The release check builds twice, including one uncached build, and compares Docke
 
 The release defaults to `serve` and always uses the public rules path. `init` is a one-off operation with owner credentials. It runs Alembic to head and seeds nine events in a transaction. An identical rerun verifies the data. A partial or unrelated dataset fails verification. Use an empty database dedicated to this snapshot, because migrations run before seed verification. The serving process checks the snapshot on startup and uses read-only database transactions. Its credentials should have only read grants. No reviewer token or model host is required.
 
-## Hosted target and authorization
+## Free Render demo
 
-Target **Render Web Service from an existing image plus Render Postgres** in the same region. These are instructions for a future, approved deployment. No hosted endpoint is recorded.
+Use one **Free** Docker web service and one **Free** Render Postgres database in the same region. The [free tier](https://render.com/docs/free) has two consequences for this demo.
 
-As checked on 2026-12-15, [Render pricing](https://render.com/pricing) lists entry paid compute at $7/month for the web service and $6/month for Postgres, plus database storage at $0.30/GB and any applicable workspace or usage charges. [Free instances](https://render.com/docs/free) have limits including web spin-down after 15 minutes of inactivity and Postgres expiration after 30 days. Verify the checkout total and account eligibility again immediately before provisioning.
+- A web service can sleep after 15 minutes without traffic. Open the URL once and wait for startup before checking it.
+- Postgres expires after 30 days. Record the expiration date. Retire the public link when the database expires. The [local demo](../README.md#quickstart) remains available.
 
-**Approval gate** — Before pushing code or an image, changing permissions, provisioning resources or making a service public, obtain approval for the exact destination, visibility, region, resources, charges and permissions. Verify the operator can push to the chosen registry and create and manage both services in the chosen Render workspace. Confirm image pull access and the ability to create a restricted database login. Keep the release local if access or approval is absent.
+**Check the workspace first.** Confirm free database availability, sufficient shared service hours, bandwidth and build minutes. Free compute alone does not prevent usage charges. For a zero-spend deployment, use a workspace without a payment method where Render suspends service or builds at the limits. Stop if checkout requires payment, an upgrade, new permissions without authorization or a paid add-on. Skip disks, previews and background workers.
 
-## Approved release steps
+## Release steps
 
-1. Run the local checks above. Confirm the working tree is clean. Save the currently deployed digest, service settings and database recovery point. Follow [rollback preparation](rollback.md) before a migration.
+1. Run the local checks above. Confirm the working tree is clean. For an existing deployment, save the current commit or digest, service settings and database recovery point. Follow [rollback preparation](rollback.md) before a migration.
 
-2. With registry publication approved and Docker already signed in to the authorized namespace, set `REGISTRY_IMAGE` to its full lowercase repository path, for example `ghcr.io/approved-owner/seatsync`. Publish the **tested** image without rebuilding it.
+2. **Choose the source.** For a [Git-based Docker build](https://render.com/docs/docker), record the tested commit with `git rev-parse HEAD` and skip to step 3. Render rebuilds from source, so verify the deployed commit and rerun the HTTP checks.
+
+   **Optional registry path.** With registry publication approved and Docker already signed in to the authorized namespace, set `REGISTRY_IMAGE` to its full lowercase repository path, for example `ghcr.io/approved-owner/seatsync`. Publish the **tested** image without rebuilding it.
 
    ```sh
    : "${REGISTRY_IMAGE:?Set the approved registry path}"
@@ -73,7 +76,18 @@ As checked on 2026-12-15, [Render pricing](https://render.com/pricing) lists ent
 
    Expect read true and write false on all five tables. Check login connectivity. If role creation is unavailable, resolve it with the database administrator before continuing. Remove any temporary operator network access as authorized.
 
-5. With public hosting approved, use **New → Web Service → Existing Image**. Enter `REGISTRY_IMAGE@sha256:…` with the recorded digest, select the database region, and leave the image command unchanged. Set the service secret `DATABASE_URL` to the database **internal** URL with the reader login and URL-encoded password. Set `SEATSYNC_MODE=public` and `SEATSYNC_PROVIDER=baseline`. The image binds Uvicorn to `0.0.0.0:$PORT` and supports [Render's default port 10000](https://render.com/docs/web-services). Select `/readyz` for health checks. No persistent web disk, background worker, model service or external MCP endpoint is needed.
+5. In [New → Web Service](https://render.com/docs/web-services), select **Free** and the database region. Use the same source strategy as step 2.
+
+   | Setting | Value |
+   | --- | --- |
+   | Git source | [Devsachin2003/SeatSync](https://github.com/Devsachin2003/SeatSync), branch `main`, repository root, Docker runtime, `./Dockerfile`, auto-deploy off |
+   | Alternative image source | Existing Image, `REGISTRY_IMAGE@sha256:…` |
+   | Docker command | Leave blank to run the image's default `serve` command |
+   | Health check | `/readyz` |
+   | Secret `DATABASE_URL` | Internal Postgres URL with the **reader** login and URL-encoded password |
+   | Environment | `SEATSYNC_MODE=public` and `SEATSYNC_PROVIDER=baseline` |
+
+   Keep the database owner URL, reviewer token and model configuration out of the service. The final Docker stage binds to `0.0.0.0:$PORT`. Check that the deploy matches the tested commit or digest. The [rollback guide](rollback.md) covers both paths.
 
 6. Verify the assigned HTTPS URL from outside the host. Use the exact final origin without redirects.
 
@@ -82,4 +96,4 @@ As checked on 2026-12-15, [Render pricing](https://render.com/pricing) lists ent
    python3 scripts/verify-public.py "$DEMO_URL"
    ```
 
-   The checker requires both health endpoints, HTML and asset files, five expected cases, matching detail, a baseline response even for agent requests, two HTTP 403s and an unchanged queue. It only attempts writes after checking public mode and the expected synthetic snapshot. Open the same URL in a browser, verify **Public read-only demo**, the snapshot date, evidence links and absent approval/model controls. Save the URL, digest, time and results. If any check fails, use the [rollback runbook](rollback.md).
+   The checker requires both health endpoints, HTML and asset files, five expected cases, matching detail, a baseline response even for agent requests, two HTTP 403s and an unchanged queue. It only attempts writes after checking public mode and the expected synthetic snapshot. Open the same URL in a browser, verify **Public read-only demo**, the snapshot date, evidence links and absent approval/model controls. Save the URL, release commit or digest, verification time and results. If any check fails, use the [rollback runbook](rollback.md).
