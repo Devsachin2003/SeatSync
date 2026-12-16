@@ -26,6 +26,10 @@ The release defaults to `serve` and always uses the public rules path. `init` is
 
 ## Free Render and Neon demo
 
+The [public workbench](https://seatsync-d8yr.onrender.com/) serves the five synthetic cases. Check [process health](https://seatsync-d8yr.onrender.com/healthz) and [database readiness](https://seatsync-d8yr.onrender.com/readyz) independently. To repeat the full check from the repository root, run `python3 scripts/verify-public.py https://seatsync-d8yr.onrender.com`.
+
+If the local Python installation lacks a CA bundle, use `SSL_CERT_FILE="$(.venv/bin/python -m certifi)" python3 scripts/verify-public.py https://seatsync-d8yr.onrender.com` with a local environment containing certifi. Keep TLS verification enabled.
+
 The [Render Blueprint](../render.yaml) specifies one Free Docker web service in Ohio, manual deploys and a secret prompt for `DATABASE_URL`. It creates no database. Use a dedicated [Neon Free](https://neon.com/pricing) project for PostgreSQL.
 
 - **Before provisioning**, check both plans and the remaining quotas. Use a [Render workspace without a payment method](https://render.com/docs/free) so excess usage suspends services or builds. Stop if either provider requires a payment method, paid upgrade, additional permissions without authorization or a paid add-on.
