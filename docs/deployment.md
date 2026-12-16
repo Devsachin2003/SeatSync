@@ -6,6 +6,8 @@ Ship one Linux AMD64 image containing the Vite bundle, FastAPI and an offline da
 
 Use a clean checkout, Docker Compose v2+, Buildx with BuildKit timestamp rewriting and Python 3.11+. Apple Silicon needs Docker Desktop's Linux AMD64 emulation. Run from the repository root.
 
+If Buildx reports that the Docker exporter is unsupported, run `docker buildx create --driver docker-container --name seatsync-build --bootstrap` once and `export BUILDX_BUILDER=seatsync-build` in the current shell. GitHub Actions uses this driver on its disposable runner.
+
 ```sh
 scripts/test-ci.sh
 scripts/release-ci.sh
